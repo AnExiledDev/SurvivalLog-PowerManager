@@ -13,7 +13,7 @@ using Il2CppInterop.Runtime;
 namespace PowerManagerMod.Adapters;
 
 /// <summary>
-/// Changes what solar panels make. PowerManager.CalcSolarOutput (rva 0x274cd10) works out one panel's output for the
+/// Changes what solar panels make. PowerManager.CalcSolarOutput works out one panel's output for the
 /// power grid, the panel's hover text and the facilities page alike, so one hook covers all three. It returns a
 /// private struct through a hidden pointer, which Harmony cannot patch safely, so it is detoured natively with the
 /// hook library BepInEx already ships (core/dobby.dll). Its first 15 bytes are three `mov [rsp+x],reg` saves with no
