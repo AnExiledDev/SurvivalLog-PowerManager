@@ -17,8 +17,8 @@ namespace PowerManagerMod.Adapters;
 /// </summary>
 internal static class RulePatches
 {
-    /// <summary>The Config_Buff ID of Blackout panic: morale drops every two hours until it is taken away.</summary>
-    private const int BlackoutPanicBuff = 30002;
+    /// <summary>The pet table's species number for the cat, as the game passes it when it looks up the cat's panic.</summary>
+    private const int CatSpecies = 1;
 
     private static readonly HashSet<string> LoggedOnce = new();
     private static PowerRules _rules = PowerRules.Game;
@@ -158,10 +158,15 @@ internal static class RulePatches
             var role = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetLeadingRole();
             var buffs = role == null ? null : AgentTools.GetAgentComponent<BuffComponent>(role);
 
-            if (buffs == null || !buffs.IsBuffConfigExist(BlackoutPanicBuff)) return false;
+            if (buffs == null) return false;
 
-            buffs.RemoveBuff(BlackoutPanicBuff);
-            LogOnce("cleared", "took away a Blackout panic that was already running (logged once)");
+            foreach (var panic in BlackoutPanic.Buffs(CatPanicBuffs()))
+            {
+                if (!buffs.IsBuffConfigExist(panic)) continue;
+
+                buffs.RemoveBuff(panic);
+                LogOnce("cleared", "took away a Blackout panic that was already running (logged once)");
+            }
 
             return false;
         }
@@ -171,6 +176,20 @@ internal static class RulePatches
 
             return true;
         }
+    }
+
+    /// <summary>The milder panics a cat gives, one per closeness tier, from the cat's row of the pet table; null without it.</summary>
+    private static List<int>? CatPanicBuffs()
+    {
+        var perTier = GameSingleton.Existing<ConfigManager>()?.GetPetBySpecies(CatSpecies)?.CatBlackoutPanicBuffs;
+
+        if (perTier == null) return null;
+
+        var buffs = new List<int>(perTier.Count);
+
+        for (var i = 0; i < perTier.Count; i++) buffs.Add(perTier[i]);
+
+        return buffs;
     }
 
     /// <summary>Runs inside the game's call; a failure leaves the table as it is until the next check.</summary>

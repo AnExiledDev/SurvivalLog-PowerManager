@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5
+
+- With NoBlackoutPanic on, the milder Blackout panic you get when your cat keeps you company now clears too.
+- Made for Survival Log 1.2.24311.
+
 ## 0.5.4
 
 - Mod Manager's Conflicts tab can now see what Power Manager changes in the game, like the battery and generator numbers and the solar panel code it hooks directly, so it can show when another mod changes the same things.

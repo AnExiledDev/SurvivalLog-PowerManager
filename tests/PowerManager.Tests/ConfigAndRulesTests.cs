@@ -136,4 +136,19 @@ public class ConfigAndRulesTests
     {
         Assert.False(PowerCutBlock.Blocks(40019, null, PowerRules.Game with { PowerCutDelay = 5 }));
     }
+
+    [Fact]
+    public void Turning_panic_off_clears_the_cat_version_too()
+    {
+        // The cat's row in the game's pet table: one panic buff per closeness tier, 0 for none.
+        var cleared = BlackoutPanic.Buffs(new[] { 30002, 30002, 30002, 30009, 0 });
+
+        Assert.Equal(new[] { 30002, 30009 }, cleared);
+    }
+
+    [Fact]
+    public void Without_the_pet_table_the_plain_panic_still_clears()
+    {
+        Assert.Equal(new[] { 30002 }, BlackoutPanic.Buffs(null));
+    }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace PowerManagerMod.Core;
 
@@ -71,6 +72,29 @@ public static class BatteryCapacity
     /// </summary>
     public static TableValue? Next(int electricalType, float current, TableValue? last, Multiplier multiplier) =>
         electricalType == BatteryType ? TableValue.Next(current, last, multiplier) : null;
+}
+
+/// <summary>
+/// Every Blackout panic the game can give the player. Since 1.2 a cat that is close enough calms it to a milder
+/// panic with its own buff ID, listed per closeness tier in the cat's row of the pet table.
+/// </summary>
+public static class BlackoutPanic
+{
+    /// <summary>The Config_Buff ID of the plain Blackout panic: morale drops every two hours until it is taken away.</summary>
+    public const int PlainBuff = 30002;
+
+    /// <summary>The plain panic, then each cat panic once. Null or a 0 in the cat list adds nothing.</summary>
+    public static int[] Buffs(IEnumerable<int>? catBuffs)
+    {
+        var buffs = new List<int> { PlainBuff };
+
+        foreach (var id in catBuffs ?? Array.Empty<int>())
+        {
+            if (id > 0 && !buffs.Contains(id)) buffs.Add(id);
+        }
+
+        return buffs.ToArray();
+    }
 }
 
 /// <summary>
