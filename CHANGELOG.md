@@ -2,7 +2,9 @@
 
 ## 0.5.7
 
+- **Warning:** needs Exiled's Toolkit 0.25.0 or newer. Update the Toolkit first.
 - The SmogOutput description now says it does nothing while Wind Power's UseGameWind setting is on. Wind Power 0.10.0 turns that on by default, and a Clear day has no wind in the game.
+- Made for Survival Log 1.2.24402.
 
 ## 0.5.6
 
