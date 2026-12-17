@@ -23,7 +23,7 @@ namespace PowerManagerMod;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.powermanager";
-    private const string Version = "0.5.5";
+    private const string Version = "0.5.6";
 
     /// <summary>The Wind setting, as the turbine multiplier Wind Power reads once a second.</summary>
     private static volatile float _windMultiplier = 1f;
@@ -282,8 +282,8 @@ public sealed class Plugin : BasePlugin
         }
 
         var wind = Config.Bind("Wind", "WindMultiplier", 1f, new ConfigDescription(
-            "Wind Power's turbines make this many times their normal power. 1 leaves them as they are. Shown only with Wind Power installed.\n" +
-            "Wind Power 的风力发电机的发电量为原本的这么多倍。1 为原本的数值。只在安装了 Wind Power 时显示。",
+            "Wind Power's turbines make this many times their normal power. 1 leaves them as they are. The game's wind generators don't change. Shown only with Wind Power installed.\n" +
+            "Wind Power 的风机的发电量为原本的这么多倍。1 为原本的数值。游戏里的风力发电机不受影响。只在安装了 Wind Power 时显示。",
             new AcceptableValueRange<float>(WindLink.Least, WindLink.Most), WorldRule));
 
         LiveSettings.Watch(wind, value => _windMultiplier = WindLink.Multiplier(value));
@@ -307,7 +307,7 @@ public sealed class Plugin : BasePlugin
 
         var smog = Config.Bind("Wind", "SmogOutput", 0f, new ConfigDescription(
             "In Heavy Smog the air is still and Wind Power's turbines make nothing. This gives them a share of a Clear day's wind instead: 0.5 is half, 1 is a full Clear day. 0 leaves them still. Once Wind Power's HeavySmog setting is above 0, that wind is used instead. Shown only with Wind Power installed.\n" +
-            "「大雾霾天」没有风，Wind Power 的风力发电机不发电。此项让它们获得「晴天」风力的一部分：0.5 为一半，1 为与「晴天」相同。0 为不转。Wind Power 的 HeavySmog 设置大于 0 时，改用那个风力。只在安装了 Wind Power 时显示。",
+            "「大雾霾天」没有风，Wind Power 的风机不发电。此项让它们获得「晴天」风力的一部分：0.5 为一半，1 为与「晴天」相同。0 为不转。Wind Power 的 HeavySmog 设置大于 0 时，改用那个风力。只在安装了 Wind Power 时显示。",
             new AcceptableValueRange<float>(0f, 1f), WorldRule));
 
         LiveSettings.Watch(smog, value => _smogShare = WindLink.CalmShare(value));

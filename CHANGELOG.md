@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.6
+
+- Made for Survival Log 1.2.24330.
+- The WindMultiplier description now says it doesn't change the game's wind generators.
+
 ## 0.5.5
 
 - With NoBlackoutPanic on, the milder Blackout panic you get when your cat keeps you company now clears too.

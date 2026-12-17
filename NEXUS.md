@@ -17,7 +17,7 @@ Running your home's power means walking to each generator to start it, stop it a
 [*][b]Devices[/b]: every powered device at home with its power use and an On/Off switch.[/*]
 [*][b]Load shedding[/b]: mark devices as low priority. During a power cut they switch off when the battery falls below 20%, and back on once it is 10 points above. The level can be changed.[/*]
 [*][b]Power and solar settings[/b]: battery size, device power use, when the city power is cut (or whether it is cut at all), Blackout panic, solar output and output in bad weather, generator power and fuel burn. These used to be in Game Rules and Machine Speed. Values you set there are carried over the first time the game starts with Power Manager. With Exiled's Toolkit 0.17.0 or newer, each world can keep its own power settings: pick them for a new world in Customizable Difficulty, or, while you play, change them for that world alone on the Mods screen.[/*]
-[*][b]Wind turbines[/b]: with [url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 or newer installed, the WindMultiplier setting changes how much power its turbines make, like SolarMultiplier does for solar panels. With Wind Power 0.9.4 or newer, SmogOutput gives Heavy Smog some wind, so the turbines make power there too. Without Wind Power these settings do not show.[/*]
+[*][b]Wind turbines[/b]: with [url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 or newer installed, the WindMultiplier setting changes how much power its turbines make, like SolarMultiplier does for solar panels. With Wind Power 0.9.4 or newer, SmogOutput gives Heavy Smog some wind, so the turbines make power there too. Without Wind Power these settings do not show. They don't change the game's wind generators.[/*]
 [*][b]HUD button[/b]: a lightning bolt at the top of the bottom-left tool column opens the panel.[/*]
 [*][b]Messages[/b]: a line after each press says what happened. With the panel closed, auto-refuel and load shedding messages show as pop-ups.[/*]
 [*][b]UI size[/b]: the UiScale setting sets the size of the panel. At 0 it follows Exiled's Toolkit's UI size.[/*]
@@ -41,6 +41,7 @@ Works in English and Chinese.
 [*]A low-priority device you switch back on while the battery is still low is switched off again. Mark it normal priority to keep it on.[/*]
 [*]Device priorities are kept for each save, so a new game must be saved once before devices can be marked low priority.[/*]
 [*]Lowering the battery size drops any stored power above the new size.[/*]
+[*]The battery forecast counts what your home makes and uses every 10 minutes, and the game's wind generators are in that. Defenses that fire, light up, reload or shield themselves in a fight take power straight from the battery, and a strike on the Lightning Rod fills it. Neither is in the forecast, so the battery can run out or fill up sooner than it says.[/*]
 [/list]
 
 [center][img]https://sldb.core-directive.com/img/mods-banner.jpg[/img]
@@ -48,7 +49,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 or newer. Power Manager does not load without it. It keeps the panel key quiet while you type, shows messages as pop-ups while the panel is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and lays out the HUD's tool buttons.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -94,7 +95,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-PowerMana
 [*][b]用电设备[/b]：列出家里每个用电设备的耗电量和开关。[/*]
 [*][b]负载削减[/b]：把设备标为低优先级。停电期间电量低于 20% 时它们会关闭，回升 10 个百分点后重新开启。这个电量可以修改。[/*]
 [*][b]电力和太阳能设置[/b]：蓄电池容量、设备耗电、市电何时切断（或是否切断）、「停电恐慌」、太阳能板发电量和恶劣天气下的发电量、发电机发电量和燃料消耗速度。这些设置原本在 Game Rules 和 Machine Speed 中。你在那里设置的数值会在首次带着 Power Manager 启动游戏时自动沿用。装了 Exiled's Toolkit 0.17.0 或更新版本时，每个存档都可以有自己的电力设置：新存档可以在「自定义难度」里选，游戏中也可以在「模组」界面只为当前存档修改。[/*]
-[*][b]风力发电机[/b]：装了 [url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 或更新版本时，WindMultiplier 设置能让它的风力发电机多发电或少发电，就像 SolarMultiplier 对太阳能板一样。装了 Wind Power 0.9.4 或更新版本时，SmogOutput 设置能让「大雾霾天」也有风，风力发电机那时也能发电。没装 Wind Power 时不显示这些设置。[/*]
+[*][b]风机[/b]：装了 [url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 或更新版本时，WindMultiplier 设置能让它的风机多发电或少发电，就像 SolarMultiplier 对太阳能板一样。装了 Wind Power 0.9.4 或更新版本时，SmogOutput 设置能让「大雾霾天」也有风，风机那时也能发电。没装 Wind Power 时不显示这些设置。这些设置不影响游戏里的风力发电机。[/*]
 [*][b]HUD 按钮[/b]：左下角工具栏最上方的闪电按钮可以打开面板。[/*]
 [*][b]提示信息[/b]：每次按下按钮后会有一行说明结果。面板关闭时，自动加燃料和负载削减的提示会以弹出通知显示。[/*]
 [*][b]界面大小[/b]：UiScale 设置可以调整面板大小，设为 0 时跟随 Exiled's Toolkit 的界面大小。[/*]
@@ -118,17 +119,18 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-PowerMana
 [*]电量仍然偏低时，你手动重新打开的低优先级设备会再次被关闭。想让它保持开启，把它改回普通优先级。[/*]
 [*]设备优先级按存档保存，所以新游戏要先保存一次才能标记低优先级设备。[/*]
 [*]调低蓄电池容量后，超出新容量的储存电量会丢失。[/*]
+[*]电量预计按家里每 10 分钟的发电和用电来算，游戏里的风力发电机也算在内。防御设施在战斗中开火、照明、装填或用电挡伤害时，会直接从蓄电池取电；雷击「避雷针」会给蓄电池充电。这两样都不在预计里，所以蓄电池可能比预计更早用完或充满。[/*]
 [/list]
 
 [url=https://www.nexusmods.com/survivallog/mods/73]获取 Mod Manager[/url]，在游戏里设置所有模组。[url=https://sldb.core-directive.com/zh/]打开 Survival Log 维基[/url]，物品、配方、地图一查就有。
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.25.0 或更新版本。没有它本模组不会加载。它让面板按键在打字时不起作用，在面板关闭时把提示显示为弹出通知，让在 Mod Manager 的「模组」界面改动的设置无需重启即可生效，还负责排列 HUD 的工具按钮。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
-[*]可选：[url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 或更新版本。装了它，WindMultiplier 设置可以改变它的风力发电机的发电量。装了 0.9.4 或更新版本时，SmogOutput 设置还能让「大雾霾天」有些风。[/*]
+[*]可选：[url=https://www.nexusmods.com/survivallog/mods/136]Wind Power[/url] 0.9.3 或更新版本。装了它，WindMultiplier 设置可以改变它的风机的发电量。装了 0.9.4 或更新版本时，SmogOutput 设置还能让「大雾霾天」有些风。[/*]
 [/list]
 
 [size=5]安装[/size]
