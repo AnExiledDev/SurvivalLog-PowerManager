@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.7
+
+- The SmogOutput description now says it does nothing while Wind Power's UseGameWind setting is on. Wind Power 0.10.0 turns that on by default, and a Clear day has no wind in the game.
+
 ## 0.5.6
 
 - Made for Survival Log 1.2.24330.

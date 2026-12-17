@@ -23,7 +23,7 @@ namespace PowerManagerMod;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.powermanager";
-    private const string Version = "0.5.6";
+    private const string Version = "0.5.7";
 
     /// <summary>The Wind setting, as the turbine multiplier Wind Power reads once a second.</summary>
     private static volatile float _windMultiplier = 1f;
@@ -306,8 +306,8 @@ public sealed class Plugin : BasePlugin
         }
 
         var smog = Config.Bind("Wind", "SmogOutput", 0f, new ConfigDescription(
-            "In Heavy Smog the air is still and Wind Power's turbines make nothing. This gives them a share of a Clear day's wind instead: 0.5 is half, 1 is a full Clear day. 0 leaves them still. Once Wind Power's HeavySmog setting is above 0, that wind is used instead. Shown only with Wind Power installed.\n" +
-            "「大雾霾天」没有风，Wind Power 的风机不发电。此项让它们获得「晴天」风力的一部分：0.5 为一半，1 为与「晴天」相同。0 为不转。Wind Power 的 HeavySmog 设置大于 0 时，改用那个风力。只在安装了 Wind Power 时显示。",
+            "In Heavy Smog the air is still and Wind Power's turbines make nothing. This gives them a share of a Clear day's wind instead: 0.5 is half, 1 is a full Clear day. 0 leaves them still. It does nothing while Wind Power's UseGameWind setting is on, which is its default, because a Clear day has no wind in the game. Once Wind Power's HeavySmog setting is above 0, that wind is used instead. Shown only with Wind Power installed.\n" +
+            "「大雾霾天」没有风，Wind Power 的风机不发电。此项让它们获得「晴天」风力的一部分：0.5 为一半，1 为与「晴天」相同。0 为不转。Wind Power 的「UseGameWind」开启时（默认开启）此项无效，因为游戏里「晴天」没有风。Wind Power 的 HeavySmog 设置大于 0 时，改用那个风力。只在安装了 Wind Power 时显示。",
             new AcceptableValueRange<float>(0f, 1f), WorldRule));
 
         LiveSettings.Watch(smog, value => _smogShare = WindLink.CalmShare(value));
