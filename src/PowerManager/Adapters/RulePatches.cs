@@ -26,6 +26,9 @@ internal static class RulePatches
     private static RuleTables? _tables;
     private static Action<string> _log = _ => { };
     private static PatchKit? _hooks;
+    private static readonly int[] PlainPanicOnly = BlackoutPanic.Buffs(null);
+    private static int[]? _panicBuffs;
+    private static IntPtr _panicTablePointer;
     private static bool _isPowerHooked;
     private static bool _isCutHooked;
     private static bool _isPanicHooked;
@@ -160,7 +163,7 @@ internal static class RulePatches
 
             if (buffs == null) return false;
 
-            foreach (var panic in BlackoutPanic.Buffs(CatPanicBuffs()))
+            foreach (var panic in PanicBuffs())
             {
                 if (!buffs.IsBuffConfigExist(panic)) continue;
 
@@ -178,10 +181,32 @@ internal static class RulePatches
         }
     }
 
-    /// <summary>The milder panics a cat gives, one per closeness tier, from the cat's row of the pet table; null without it.</summary>
-    private static List<int>? CatPanicBuffs()
+    /// <summary>
+    /// Every Blackout panic, the cat ones from the pet table. The table is loaded once, so the list is made once and
+    /// kept until another table is loaded, instead of at every check.
+    /// </summary>
+    private static int[] PanicBuffs()
     {
-        var perTier = GameSingleton.Existing<ConfigManager>()?.GetPetBySpecies(CatSpecies)?.CatBlackoutPanicBuffs;
+        var config = GameSingleton.Existing<ConfigManager>();
+        var tablePointer = config?.Pointer ?? IntPtr.Zero;
+
+        if (_panicBuffs != null && tablePointer == _panicTablePointer) return _panicBuffs;
+
+        var catBuffs = CatPanicBuffs(config);
+
+        // Without the pet table the list is not kept, so the cat panics are added once the table is there.
+        if (catBuffs == null) return PlainPanicOnly;
+
+        _panicTablePointer = tablePointer;
+        _panicBuffs = BlackoutPanic.Buffs(catBuffs);
+
+        return _panicBuffs;
+    }
+
+    /// <summary>The milder panics a cat gives, one per closeness tier, from the cat's row of the pet table; null without it.</summary>
+    private static List<int>? CatPanicBuffs(ConfigManager? config)
+    {
+        var perTier = config?.GetPetBySpecies(CatSpecies)?.CatBlackoutPanicBuffs;
 
         if (perTier == null) return null;
 
