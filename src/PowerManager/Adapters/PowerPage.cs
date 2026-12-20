@@ -28,7 +28,7 @@ internal sealed class PowerPage
         // the game's language still shows at the next redraw while every other call goes without them.
         _page = new WebPage(typeof(PowerPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = Texts.Words.Script,
             CheckOffset = CheckOffset,
         };
     }

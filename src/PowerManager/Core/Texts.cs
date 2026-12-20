@@ -20,10 +20,10 @@ public static class Texts
     public static readonly Phrase NothingToStart = new("There is no stopped generator with fuel to start.", "没有停着且有燃料、可以启动的发电机。");
     public static readonly Phrase NothingToStop = new("No generator is running.", "没有正在运行的发电机。");
     public static readonly Phrase NoGenerators = new("No fuel generators at home.", "家里没有燃料发电机。");
-    public static readonly Counted StartingAll = new(new("Starting 1 generator.", "正在启动 {0} 台发电机。"), new("Starting {0} generators.", "正在启动 {0} 台发电机。"));
-    public static readonly Counted StoppingAll = new(new("Stopping 1 generator.", "正在关闭 {0} 台发电机。"), new("Stopping {0} generators.", "正在关闭 {0} 台发电机。"));
-    public static readonly Counted AutoAllOn = new(new("Auto-start on for 1 generator.", "已为 {0} 台发电机开启自动启动。"), new("Auto-start on for {0} generators.", "已为 {0} 台发电机开启自动启动。"));
-    public static readonly Counted AutoAllOff = new(new("Auto-start off for 1 generator.", "已为 {0} 台发电机关闭自动启动。"), new("Auto-start off for {0} generators.", "已为 {0} 台发电机关闭自动启动。"));
+    public static readonly Counted StartingAll = new(new("Starting {0} generator.", "正在启动 {0} 台发电机。"), new("Starting {0} generators.", "正在启动 {0} 台发电机。"));
+    public static readonly Counted StoppingAll = new(new("Stopping {0} generator.", "正在关闭 {0} 台发电机。"), new("Stopping {0} generators.", "正在关闭 {0} 台发电机。"));
+    public static readonly Counted AutoAllOn = new(new("Auto-start on for {0} generator.", "已为 {0} 台发电机开启自动启动。"), new("Auto-start on for {0} generators.", "已为 {0} 台发电机开启自动启动。"));
+    public static readonly Counted AutoAllOff = new(new("Auto-start off for {0} generator.", "已为 {0} 台发电机关闭自动启动。"), new("Auto-start off for {0} generators.", "已为 {0} 台发电机关闭自动启动。"));
 
     // Fuel.
     public static readonly Phrase AlreadyFull = new("{0} is already full.", "{0}已经加满。");
@@ -31,13 +31,13 @@ public static class Texts
     public static readonly Phrase NoFuelInStorage = new("Home storage has nothing from your fuel list.", "家中储物里没有燃料列表中的物品。");
 
     /// <summary>{0} is how many, {1} the generator.</summary>
-    public static readonly Counted Refuelled = new(new("Added 1 fuel to {1}.", "已为{1}添加 {0} 个燃料。"), new("Added {0} fuel to {1}.", "已为{1}添加 {0} 个燃料。"));
+    public static readonly Counted Refuelled = new(new("Added {0} fuel to {1}.", "已为{1}添加 {0} 个燃料。"), new("Added {0} fuel to {1}.", "已为{1}添加 {0} 个燃料。"));
 
     public static readonly Counted RefuelledRanOut = new(
-        new("Added 1 fuel to {1}, then home storage ran out of fuel from your list.", "已为{1}添加 {0} 个燃料，之后家中储物里燃料列表中的物品用完了。"),
+        new("Added {0} fuel to {1}, then home storage ran out of fuel from your list.", "已为{1}添加 {0} 个燃料，之后家中储物里燃料列表中的物品用完了。"),
         new("Added {0} fuel to {1}, then home storage ran out of fuel from your list.", "已为{1}添加 {0} 个燃料，之后家中储物里燃料列表中的物品用完了。"));
 
-    public static readonly Counted AutoRefuelled = new(new("Auto-refuel: added 1 fuel to {1}.", "自动加燃料：已为{1}添加 {0} 个燃料。"), new("Auto-refuel: added {0} fuel to {1}.", "自动加燃料：已为{1}添加 {0} 个燃料。"));
+    public static readonly Counted AutoRefuelled = new(new("Auto-refuel: added {0} fuel to {1}.", "自动加燃料：已为{1}添加 {0} 个燃料。"), new("Auto-refuel: added {0} fuel to {1}.", "自动加燃料：已为{1}添加 {0} 个燃料。"));
     public static readonly Phrase AutoNoFuel = new("Auto-refuel: {0} is low on fuel, and home storage has nothing from your fuel list.", "自动加燃料：{0}燃料不足，家中储物里没有燃料列表中的物品。");
     public static readonly Phrase FuelListSaved = new("Fuel list saved.", "燃料列表已保存。");
 
@@ -49,8 +49,8 @@ public static class Texts
     public static readonly Phrase Managed = new("Defense Manager controls the power to {0}.", "{0}的供电由 Defense Manager 控制。");
     public static readonly Phrase MarkedLow = new("{0} is low priority now. It switches off when the battery runs low during a power cut.", "{0}现在是低优先级，停电期间电量不足时会关闭。");
     public static readonly Phrase MarkedNormal = new("{0} is normal priority now.", "{0}现在是普通优先级。");
-    public static readonly Counted Shedding = new(new("Battery low: switching off 1 low-priority device.", "电量低：正在关闭 {0} 个低优先级设备。"), new("Battery low: switching off {0} low-priority devices.", "电量低：正在关闭 {0} 个低优先级设备。"));
-    public static readonly Counted Restoring = new(new("Switching 1 low-priority device back on.", "正在重新开启 {0} 个低优先级设备。"), new("Switching {0} low-priority devices back on.", "正在重新开启 {0} 个低优先级设备。"));
+    public static readonly Counted Shedding = new(new("Battery low: switching off {0} low-priority device.", "电量低：正在关闭 {0} 个低优先级设备。"), new("Battery low: switching off {0} low-priority devices.", "电量低：正在关闭 {0} 个低优先级设备。"));
+    public static readonly Counted Restoring = new(new("Switching {0} low-priority device back on.", "正在重新开启 {0} 个低优先级设备。"), new("Switching {0} low-priority devices back on.", "正在重新开启 {0} 个低优先级设备。"));
     public static readonly Phrase NoSave = new("Device priorities are kept for each save, and this game has not been saved yet. Save the game first.", "设备优先级按存档保存，而这局游戏还没有保存过。请先保存游戏。");
     public static readonly Phrase Unreadable = new("The devices file could not be read, so nothing was changed. See " + Log + ".", "无法读取设备文件，因此没有做任何更改。详见 " + Log + "。");
     public static readonly Phrase NotSaved = new("Device priorities could not be saved to the devices file, so they only last until you close the game.", "设备优先级无法保存到设备文件，只在关闭游戏前有效。");
@@ -146,6 +146,9 @@ public static class Texts
         ("escClose", new("Esc to close", "按 Esc 关闭")),
         ("noGame", new("Load a game first.", "请先载入游戏。")),
     };
+
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slpowerWords", Page);
 
     public static IReadOnlyList<Counted> Counts { get; } = new[] { StartingAll, StoppingAll, AutoAllOn, AutoAllOff, Refuelled, RefuelledRanOut, AutoRefuelled, Shedding, Restoring };
 

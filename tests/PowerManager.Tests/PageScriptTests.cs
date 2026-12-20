@@ -27,7 +27,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(isChinese));
+        page.Run(Texts.Words.Script(isChinese));
         page.Open(view);
 
         return page;
@@ -38,7 +38,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Run("openHud()");
         page.Live(true, "F2");
         page.Poll();
@@ -57,7 +57,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Run("openHud()");
         page.Live(true, "");
         page.Poll();
@@ -71,7 +71,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Run("openHud()");
         page.Live(true, "F2");
         page.Poll();
@@ -84,7 +84,7 @@ public class PageScriptTests
     {
         var page = new PageScript();
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Run("openHud()");
         page.Live(true, "F2");
         page.Poll();
@@ -118,7 +118,7 @@ public class PageScriptTests
     {
         var page = new PageScript(isToolkitFirst: false);
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Run("openHud()");
         page.Live(true, "F2");
 
@@ -138,7 +138,7 @@ public class PageScriptTests
     {
         var page = new PageScript(isToolkitFirst: false);
 
-        page.Run(PageWords.Script(false));
+        page.Run(Texts.Words.Script(false));
         page.Open(View());
 
         Assert.True(page.Is("document.getElementById('pm-root')"));
