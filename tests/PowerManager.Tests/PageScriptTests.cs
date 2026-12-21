@@ -268,6 +268,17 @@ public class PageScriptTests
         Assert.Contains("Empty in 3 h 20 min", page.Text("drawingOf(document.body)"));
     }
 
+    // The title bar's battery line is one line per language, so Chinese gets its own comma.
+    [Theory]
+    [InlineData(false, "Battery 40%, Empty in ")]
+    [InlineData(true, "\u84c4\u7535\u6c60 40%\uff0c")]
+    public void The_title_bar_reads_the_battery_and_its_forecast_as_one_line(bool isChinese, string start)
+    {
+        var page = OpenPanel(View(), isChinese);
+
+        Assert.StartsWith(start, page.Text("document.querySelector('.pm-ttl').children[0].textContent"));
+    }
+
     [Fact]
     public void In_chinese_the_panel_uses_the_chinese_words()
     {

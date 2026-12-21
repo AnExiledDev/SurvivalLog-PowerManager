@@ -318,7 +318,7 @@
     var ttl = el('div', 'pm-ttl', say('title'));
     var tabs = el('div', 'pm-tabs');
 
-    if (battery) ttl.appendChild(el('small', '', say('battery') + ' ' + say('percent', battery.pct) + ', ' + forecast(battery)));
+    if (battery) ttl.appendChild(el('small', '', say('batteryHead', battery.pct, forecast(battery))));
 
     TABS.forEach(function (tab) {
       tabs.appendChild(act(el('span', 'pm-tab' + (state.tab === tab ? ' pm-on' : ''), say(TAB_WORD[tab])), 'tab', tab));

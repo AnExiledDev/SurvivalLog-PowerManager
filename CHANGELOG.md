@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.9
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
+- In Chinese, the battery line in the title bar uses the Chinese comma before the forecast.
+
 ## 0.5.8
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

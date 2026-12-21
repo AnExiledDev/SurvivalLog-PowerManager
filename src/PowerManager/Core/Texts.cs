@@ -77,6 +77,7 @@ public static class Texts
         ("tabFuel", new("Fuel", "燃料")),
         ("tabSettings", new("Settings", "设置")),
         ("battery", new("Battery", "蓄电池")),
+        ("batteryHead", new("Battery {0}%, {1}", "蓄电池 {0}%，{1}")),
         ("stored", new("{0} of {1} stored", "已储存 {0} / {1}")),
         ("genCons", new("Making {0}, using {1} every 10 minutes", "每 10 分钟发电 {0}，用电 {1}")),
         ("fcCity", new("City power is on, so the battery is not in use.", "城市供电正常，所以蓄电池没有在用。")),
