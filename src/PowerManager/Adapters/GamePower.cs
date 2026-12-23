@@ -4,6 +4,7 @@ using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using GameCore.HotUpdate.StrangerTrade;
 using ExiledToolkit.Game;
+using ExiledToolkit.Upgrades;
 using PowerManagerMod.Core;
 
 namespace PowerManagerMod.Adapters;
@@ -327,7 +328,8 @@ internal sealed class GamePower : IPowerGame
 
         var transform = AgentTools.GetAgentComponent<TransformComponent>(furniture);
         var position = transform?.Position;
-        var key = DeviceKey.Of(configId, position?.x ?? 0f, position?.y ?? 0f, position?.z ?? 0f);
+        // Upgraded furniture has another id, but to the player it is the same device, so its marks stay with it.
+        var key = DeviceKey.Of(FurnitureUpgrades.BaseId(configId), position?.x ?? 0f, position?.y ?? 0f, position?.z ?? 0f);
         var isManaged = _isDefenseManagerLoaded && row._SlotType_k__BackingField == DefenseSlot;
 
         devices.Add(new Device(id, key, NameOf(config, row, configId), power.IsConsumerOn(id, row._PowerMode_k__BackingField), PowerManager.GetEffectivePowerCost(row, id), isManaged));

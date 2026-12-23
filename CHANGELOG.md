@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.10
+
+- Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.48.0 or newer.
+- A device you upgrade, such as the Grow Rack from Hydroponics Expanded, keeps its low priority mark.
+
 ## 0.5.9
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
