@@ -5,7 +5,7 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
 [url=https://sldb.core-directive.com/mods/power-manager/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
 
 [h2]Before you subscribe[/h2]
@@ -27,6 +27,7 @@ Running your home's power means walking to each generator to start it, stop it a
 [*][b]Auto-refuel:[/b] Tops up a running generator when it has less than 60 in-game minutes of fuel left. Off by default.[/*]
 [*][b]Load shedding:[/b] Low priority devices switch off during a power cut when the battery falls below 20%, and back on once it recovers.[/*]
 [*][b]Power and solar settings:[/b] Battery size, device power use, when the city power is cut, Blackout panic and solar output.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -59,6 +60,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\power-manager.log.
 [*][b]自动加燃料：[/b]运行中的发电机剩余燃料少于 60 游戏分钟时会自动加满。默认关闭。[/*]
 [*][b]负载削减：[/b]停电期间电量低于 20% 时，低优先级设备会关闭，电量回升后重新开启。[/*]
 [*][b]电力和太阳能设置：[/b]蓄电池容量、设备耗电、市电何时切断、「停电恐慌」和太阳能板发电量。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

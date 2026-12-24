@@ -36,7 +36,7 @@ Power Manager writes nothing into your save file. Which devices are low priority
 
 The panel key (`PanelKey`) is unbound by default: the HUD button opens the panel. Set a key in the config to open it from the keyboard too. It does nothing while you type in a text box.
 
-The mod's panel and messages follow the game's language: English or Simplified Chinese. Generator, device and item names come from the game.
+The mod's panel and messages follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Generator, device and item names come from the game.
 
 ## Known issues and limits
 

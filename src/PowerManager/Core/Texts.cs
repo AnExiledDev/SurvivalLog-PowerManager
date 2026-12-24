@@ -93,7 +93,7 @@ public static class Texts
         ("days", new("{0} d {1} h", "{0} 天 {1} 小时")),
         ("generators", new("Generators", "发电机")),
         ("noGenerators", new("No fuel generators at home yet.", "家里还没有燃料发电机。")),
-        ("running", new("Running", "运行中")),
+        ("running", new("Running now", "运行中")),
         ("stopped", new("Stopped", "已停止")),
         ("fuelLeft", new("Fuel: {0}", "燃料：{0}")),
         ("noFuel", new("No fuel", "没有燃料")),

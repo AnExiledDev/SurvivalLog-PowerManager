@@ -1,0 +1,723 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "PowerManager.Texts.Started": {
+      "en": "Started {0}.",
+      "zh": "已启动{0}。",
+      "text": "Démarrage : {0}."
+    },
+    "PowerManager.Texts.Stopped": {
+      "en": "Stopped {0}.",
+      "zh": "已关闭{0}。",
+      "text": "Arrêt : {0}."
+    },
+    "PowerManager.Texts.StoppedAutoOff": {
+      "en": "Stopped {0}. Stopping a generator also turns its auto-start off.",
+      "zh": "已关闭{0}。关闭发电机时，它的自动启动也会关闭。",
+      "text": "Arrêt : {0}. Arrêter un générateur désactive aussi son démarrage auto."
+    },
+    "PowerManager.Texts.NoFuel": {
+      "en": "{0} has no fuel.",
+      "zh": "{0}没有燃料。",
+      "text": "{0} n'a pas de combustible."
+    },
+    "PowerManager.Texts.Locked": {
+      "en": "The game has locked the power switches for now.",
+      "zh": "游戏暂时锁定了电源开关。",
+      "text": "Le jeu a verrouillé les interrupteurs pour le moment."
+    },
+    "PowerManager.Texts.GeneratorGone": {
+      "en": "That generator is gone.",
+      "zh": "这台发电机已经不在了。",
+      "text": "Ce générateur n'est plus là."
+    },
+    "PowerManager.Texts.AutoOn": {
+      "en": "Auto-start on for {0}: it starts below {1}% battery.",
+      "zh": "{0}的自动启动已开启：电量低于 {1}% 时启动。",
+      "text": "Démarrage auto activé pour {0} : mise en marche sous {1} % de batterie."
+    },
+    "PowerManager.Texts.AutoOff": {
+      "en": "Auto-start off for {0}.",
+      "zh": "{0}的自动启动已关闭。",
+      "text": "Démarrage auto désactivé pour {0}."
+    },
+    "PowerManager.Texts.NothingToStart": {
+      "en": "There is no stopped generator with fuel to start.",
+      "zh": "没有停着且有燃料、可以启动的发电机。",
+      "text": "Aucun générateur à l'arrêt n'a de combustible pour démarrer."
+    },
+    "PowerManager.Texts.NothingToStop": {
+      "en": "No generator is running.",
+      "zh": "没有正在运行的发电机。",
+      "text": "Aucun générateur ne tourne."
+    },
+    "PowerManager.Texts.NoGenerators": {
+      "en": "No fuel generators at home.",
+      "zh": "家里没有燃料发电机。",
+      "text": "Aucun générateur à combustible à la maison."
+    },
+    "PowerManager.Texts.StartingAll.One": {
+      "en": "Starting {0} generator.",
+      "zh": "正在启动 {0} 台发电机。",
+      "text": "Démarrage de {0} générateur."
+    },
+    "PowerManager.Texts.StartingAll.Many": {
+      "en": "Starting {0} generators.",
+      "zh": "正在启动 {0} 台发电机。",
+      "text": "Démarrage de {0} générateurs.",
+      "counts": {
+        "one": "Démarrage de {0} générateur.",
+        "other": "Démarrage de {0} générateurs."
+      }
+    },
+    "PowerManager.Texts.StoppingAll.One": {
+      "en": "Stopping {0} generator.",
+      "zh": "正在关闭 {0} 台发电机。",
+      "text": "Arrêt de {0} générateur."
+    },
+    "PowerManager.Texts.StoppingAll.Many": {
+      "en": "Stopping {0} generators.",
+      "zh": "正在关闭 {0} 台发电机。",
+      "text": "Arrêt de {0} générateurs.",
+      "counts": {
+        "one": "Arrêt de {0} générateur.",
+        "other": "Arrêt de {0} générateurs."
+      }
+    },
+    "PowerManager.Texts.AutoAllOn.One": {
+      "en": "Auto-start on for {0} generator.",
+      "zh": "已为 {0} 台发电机开启自动启动。",
+      "text": "Démarrage auto activé pour {0} générateur."
+    },
+    "PowerManager.Texts.AutoAllOn.Many": {
+      "en": "Auto-start on for {0} generators.",
+      "zh": "已为 {0} 台发电机开启自动启动。",
+      "text": "Démarrage auto activé pour {0} générateurs.",
+      "counts": {
+        "one": "Démarrage auto activé pour {0} générateur.",
+        "other": "Démarrage auto activé pour {0} générateurs."
+      }
+    },
+    "PowerManager.Texts.AutoAllOff.One": {
+      "en": "Auto-start off for {0} generator.",
+      "zh": "已为 {0} 台发电机关闭自动启动。",
+      "text": "Démarrage auto désactivé pour {0} générateur."
+    },
+    "PowerManager.Texts.AutoAllOff.Many": {
+      "en": "Auto-start off for {0} generators.",
+      "zh": "已为 {0} 台发电机关闭自动启动。",
+      "text": "Démarrage auto désactivé pour {0} générateurs.",
+      "counts": {
+        "one": "Démarrage auto désactivé pour {0} générateur.",
+        "other": "Démarrage auto désactivé pour {0} générateurs."
+      }
+    },
+    "PowerManager.Texts.AlreadyFull": {
+      "en": "{0} is already full.",
+      "zh": "{0}已经加满。",
+      "text": "{0} a déjà le plein."
+    },
+    "PowerManager.Texts.AllFull": {
+      "en": "Every generator is full.",
+      "zh": "所有发电机都已加满。",
+      "text": "Tous les générateurs ont le plein."
+    },
+    "PowerManager.Texts.NoFuelInStorage": {
+      "en": "Home storage has nothing from your fuel list.",
+      "zh": "家中储物里没有燃料列表中的物品。",
+      "text": "Les rangements de la maison ne contiennent rien de votre liste de combustibles."
+    },
+    "PowerManager.Texts.Refuelled.One": {
+      "en": "Added {0} fuel to {1}.",
+      "zh": "已为{1}添加 {0} 个燃料。",
+      "text": "Combustible ajouté ({1}) : {0}."
+    },
+    "PowerManager.Texts.RefuelledRanOut.One": {
+      "en": "Added {0} fuel to {1}, then home storage ran out of fuel from your list.",
+      "zh": "已为{1}添加 {0} 个燃料，之后家中储物里燃料列表中的物品用完了。",
+      "text": "Combustible ajouté ({1}) : {0}. Les rangements de la maison ne contiennent plus rien de votre liste de combustibles."
+    },
+    "PowerManager.Texts.AutoRefuelled.One": {
+      "en": "Auto-refuel: added {0} fuel to {1}.",
+      "zh": "自动加燃料：已为{1}添加 {0} 个燃料。",
+      "text": "Ravitaillement auto, combustible ajouté ({1}) : {0}."
+    },
+    "PowerManager.Texts.AutoNoFuel": {
+      "en": "Auto-refuel: {0} is low on fuel, and home storage has nothing from your fuel list.",
+      "zh": "自动加燃料：{0}燃料不足，家中储物里没有燃料列表中的物品。",
+      "text": "Ravitaillement auto : {0} manque de combustible, et les rangements de la maison ne contiennent rien de votre liste de combustibles."
+    },
+    "PowerManager.Texts.FuelListSaved": {
+      "en": "Fuel list saved.",
+      "zh": "燃料列表已保存。",
+      "text": "Liste de combustibles enregistrée."
+    },
+    "PowerManager.Texts.SwitchedOn": {
+      "en": "{0} switched on.",
+      "zh": "{0}已开启。",
+      "text": "{0} : activé."
+    },
+    "PowerManager.Texts.SwitchedOff": {
+      "en": "{0} switched off.",
+      "zh": "{0}已关闭。",
+      "text": "{0} : désactivé."
+    },
+    "PowerManager.Texts.NotSwitched": {
+      "en": "The game would not switch {0}.",
+      "zh": "游戏没有切换{0}。",
+      "text": "Le jeu a refusé d'activer ou de désactiver : {0}."
+    },
+    "PowerManager.Texts.DeviceGone": {
+      "en": "That device is gone.",
+      "zh": "这个设备已经不在了。",
+      "text": "Cet appareil n'est plus là."
+    },
+    "PowerManager.Texts.Managed": {
+      "en": "Defense Manager controls the power to {0}.",
+      "zh": "{0}的供电由 Defense Manager 控制。",
+      "text": "Defense Manager gère l'alimentation : {0}."
+    },
+    "PowerManager.Texts.MarkedLow": {
+      "en": "{0} is low priority now. It switches off when the battery runs low during a power cut.",
+      "zh": "{0}现在是低优先级，停电期间电量不足时会关闭。",
+      "text": "{0} : priorité basse. L'appareil s'éteint quand la batterie est faible pendant une coupure de courant."
+    },
+    "PowerManager.Texts.MarkedNormal": {
+      "en": "{0} is normal priority now.",
+      "zh": "{0}现在是普通优先级。",
+      "text": "{0} : priorité normale."
+    },
+    "PowerManager.Texts.Shedding.One": {
+      "en": "Battery low: switching off {0} low-priority device.",
+      "zh": "电量低：正在关闭 {0} 个低优先级设备。",
+      "text": "Batterie faible : arrêt de {0} appareil à priorité basse."
+    },
+    "PowerManager.Texts.Shedding.Many": {
+      "en": "Battery low: switching off {0} low-priority devices.",
+      "zh": "电量低：正在关闭 {0} 个低优先级设备。",
+      "text": "Batterie faible : arrêt de {0} appareils à priorité basse.",
+      "counts": {
+        "one": "Batterie faible : arrêt de {0} appareil à priorité basse.",
+        "other": "Batterie faible : arrêt de {0} appareils à priorité basse."
+      }
+    },
+    "PowerManager.Texts.Restoring.One": {
+      "en": "Switching {0} low-priority device back on.",
+      "zh": "正在重新开启 {0} 个低优先级设备。",
+      "text": "Remise en marche de {0} appareil à priorité basse."
+    },
+    "PowerManager.Texts.Restoring.Many": {
+      "en": "Switching {0} low-priority devices back on.",
+      "zh": "正在重新开启 {0} 个低优先级设备。",
+      "text": "Remise en marche de {0} appareils à priorité basse.",
+      "counts": {
+        "one": "Remise en marche de {0} appareil à priorité basse.",
+        "other": "Remise en marche de {0} appareils à priorité basse."
+      }
+    },
+    "PowerManager.Texts.NoSave": {
+      "en": "Device priorities are kept for each save, and this game has not been saved yet. Save the game first.",
+      "zh": "设备优先级按存档保存，而这局游戏还没有保存过。请先保存游戏。",
+      "text": "Les priorités des appareils sont gardées pour chaque sauvegarde, et cette partie n'a pas encore été sauvegardée. Sauvegardez d'abord la partie."
+    },
+    "PowerManager.Texts.Unreadable": {
+      "en": "The devices file could not be read, so nothing was changed. See BepInEx/power-manager.log.",
+      "zh": "无法读取设备文件，因此没有做任何更改。详见 BepInEx/power-manager.log。",
+      "text": "Le fichier des appareils n'a pas pu être lu, donc rien n'a été changé. Voir BepInEx/power-manager.log."
+    },
+    "PowerManager.Texts.NotSaved": {
+      "en": "Device priorities could not be saved to the devices file, so they only last until you close the game.",
+      "zh": "设备优先级无法保存到设备文件，只在关闭游戏前有效。",
+      "text": "Les priorités n'ont pas pu être enregistrées dans le fichier des appareils. Elles ne durent que jusqu'à la fermeture du jeu."
+    },
+    "PowerManager.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "Chargez d'abord une partie."
+    },
+    "PowerManager.Texts.Source": {
+      "en": "Power Manager",
+      "zh": "电力管理",
+      "text": "Power Manager"
+    },
+    "PowerManager.Texts.Failed": {
+      "en": "Power Manager failed, see BepInEx/power-manager.log.",
+      "zh": "Power Manager 出错，详见 BepInEx/power-manager.log。",
+      "text": "Erreur de Power Manager, voir BepInEx/power-manager.log."
+    },
+    "PowerManager.Texts.Saved": {
+      "en": "Setting saved.",
+      "zh": "设置已保存。",
+      "text": "Réglage enregistré."
+    },
+    "PowerManager.Texts.SavedAtRestart": {
+      "en": "Setting saved. It takes effect the next time you start the game.",
+      "zh": "设置已保存，下次启动游戏时生效。",
+      "text": "Réglage enregistré. Il prendra effet au prochain lancement du jeu."
+    },
+    "PowerManager.Texts.UpdateOldMods": {
+      "en": "Update {0} to 0.7.0 or newer. Until you do, Power Manager does not apply the power settings that moved here from {0}.",
+      "zh": "请将 {0} 更新到 0.7.0 或更高版本。在此之前，Power Manager 不会应用从 {0} 移过来的电力设置。",
+      "text": "Mettez à jour {0} vers la version 0.7.0 ou plus récente. D'ici là, Power Manager n'applique pas les réglages d'énergie venus de {0}."
+    },
+    "PowerManager.Texts.Page.title": {
+      "en": "POWER",
+      "zh": "电力",
+      "text": "ÉNERGIE"
+    },
+    "PowerManager.Texts.Page.tip": {
+      "en": "Generators, fuel and home power",
+      "zh": "发电机、燃料和家中供电",
+      "text": "Générateurs, combustible et énergie de la maison"
+    },
+    "PowerManager.Texts.Page.tabPower": {
+      "en": "Power",
+      "zh": "供电",
+      "text": "Énergie"
+    },
+    "PowerManager.Texts.Page.tabFuel": {
+      "en": "Fuel",
+      "zh": "燃料",
+      "text": "Combustible"
+    },
+    "PowerManager.Texts.Page.tabSettings": {
+      "en": "Settings",
+      "zh": "设置",
+      "text": "Paramètres"
+    },
+    "PowerManager.Texts.Page.battery": {
+      "en": "Battery",
+      "zh": "蓄电池",
+      "text": "Batterie"
+    },
+    "PowerManager.Texts.Page.batteryHead": {
+      "en": "Battery {0}%, {1}",
+      "zh": "蓄电池 {0}%，{1}",
+      "text": "Batterie {0} %, {1}"
+    },
+    "PowerManager.Texts.Page.stored": {
+      "en": "{0} of {1} stored",
+      "zh": "已储存 {0} / {1}",
+      "text": "{0} sur {1} en réserve"
+    },
+    "PowerManager.Texts.Page.genCons": {
+      "en": "Making {0}, using {1} every 10 minutes",
+      "zh": "每 10 分钟发电 {0}，用电 {1}",
+      "text": "Produit {0}, consomme {1} toutes les 10 minutes"
+    },
+    "PowerManager.Texts.Page.fcCity": {
+      "en": "City power is on, so the battery is not in use.",
+      "zh": "城市供电正常，所以蓄电池没有在用。",
+      "text": "Le courant de la ville est là, donc la batterie ne sert pas."
+    },
+    "PowerManager.Texts.Page.fcNoBattery": {
+      "en": "No battery built.",
+      "zh": "还没有建造蓄电池。",
+      "text": "Aucune batterie construite."
+    },
+    "PowerManager.Texts.Page.fcSteady": {
+      "en": "Holding steady.",
+      "zh": "电量保持不变。",
+      "text": "Charge stable."
+    },
+    "PowerManager.Texts.Page.fcDraining": {
+      "en": "Empty in {0}",
+      "zh": "{0}后耗尽",
+      "text": "Vide dans {0}"
+    },
+    "PowerManager.Texts.Page.fcCharging": {
+      "en": "Full in {0}",
+      "zh": "{0}后充满",
+      "text": "Pleine dans {0}"
+    },
+    "PowerManager.Texts.Page.fcEmpty": {
+      "en": "Empty.",
+      "zh": "已耗尽。",
+      "text": "Vide."
+    },
+    "PowerManager.Texts.Page.fcFull": {
+      "en": "Full.",
+      "zh": "已充满。",
+      "text": "Pleine."
+    },
+    "PowerManager.Texts.Page.hours": {
+      "en": "{0} h {1} min",
+      "zh": "{0} 小时 {1} 分钟",
+      "text": "{0} h {1} min"
+    },
+    "PowerManager.Texts.Page.minutes": {
+      "en": "{0} min",
+      "zh": "{0} 分钟",
+      "text": "{0} min"
+    },
+    "PowerManager.Texts.Page.days": {
+      "en": "{0} d {1} h",
+      "zh": "{0} 天 {1} 小时",
+      "text": "{0} j {1} h"
+    },
+    "PowerManager.Texts.Page.generators": {
+      "en": "Generators",
+      "zh": "发电机",
+      "text": "Générateurs"
+    },
+    "PowerManager.Texts.Page.noGenerators": {
+      "en": "No fuel generators at home yet.",
+      "zh": "家里还没有燃料发电机。",
+      "text": "Pas encore de générateur à combustible à la maison."
+    },
+    "PowerManager.Texts.Page.running": {
+      "en": "Running now",
+      "zh": "运行中",
+      "text": "En marche"
+    },
+    "PowerManager.Texts.Page.stopped": {
+      "en": "Stopped",
+      "zh": "已停止",
+      "text": "Arrêté"
+    },
+    "PowerManager.Texts.Page.fuelLeft": {
+      "en": "Fuel: {0}",
+      "zh": "燃料：{0}",
+      "text": "Combustible : {0}"
+    },
+    "PowerManager.Texts.Page.noFuel": {
+      "en": "No fuel",
+      "zh": "没有燃料",
+      "text": "Pas de combustible"
+    },
+    "PowerManager.Texts.Page.slots": {
+      "en": "{0} of {1} slots",
+      "zh": "{0} / {1} 格",
+      "text": "{0} sur {1} cases"
+    },
+    "PowerManager.Texts.Page.start": {
+      "en": "Start",
+      "zh": "启动",
+      "text": "Démarrer"
+    },
+    "PowerManager.Texts.Page.stop": {
+      "en": "Stop",
+      "zh": "关闭",
+      "text": "Arrêter"
+    },
+    "PowerManager.Texts.Page.refuel": {
+      "en": "Refuel",
+      "zh": "加燃料",
+      "text": "Ravitailler"
+    },
+    "PowerManager.Texts.Page.refuelling": {
+      "en": "Refuelling",
+      "zh": "正在加燃料",
+      "text": "Ravitaillement"
+    },
+    "PowerManager.Texts.Page.auto": {
+      "en": "Auto-start",
+      "zh": "自动启动",
+      "text": "Démarrage auto"
+    },
+    "PowerManager.Texts.Page.autoBelow": {
+      "en": "below {0}%",
+      "zh": "低于 {0}%",
+      "text": "sous {0} %"
+    },
+    "PowerManager.Texts.Page.startAll": {
+      "en": "Start all",
+      "zh": "全部启动",
+      "text": "Tout démarrer"
+    },
+    "PowerManager.Texts.Page.stopAll": {
+      "en": "Stop all",
+      "zh": "全部关闭",
+      "text": "Tout arrêter"
+    },
+    "PowerManager.Texts.Page.refuelAll": {
+      "en": "Refuel all",
+      "zh": "全部加燃料",
+      "text": "Tout ravitailler"
+    },
+    "PowerManager.Texts.Page.autoAllOn": {
+      "en": "Auto-start all",
+      "zh": "全部自动启动",
+      "text": "Démarrage auto : tous"
+    },
+    "PowerManager.Texts.Page.autoAllOff": {
+      "en": "Auto-start off for all",
+      "zh": "全部取消自动启动",
+      "text": "Démarrage auto : aucun"
+    },
+    "PowerManager.Texts.Page.devices": {
+      "en": "Devices",
+      "zh": "用电设备",
+      "text": "Appareils"
+    },
+    "PowerManager.Texts.Page.noDevices": {
+      "en": "No powered devices at home yet.",
+      "zh": "家里还没有用电设备。",
+      "text": "Pas encore d'appareil électrique à la maison."
+    },
+    "PowerManager.Texts.Page.perTick": {
+      "en": "{0} per 10 min",
+      "zh": "每 10 分钟 {0}",
+      "text": "{0} par 10 min"
+    },
+    "PowerManager.Texts.Page.on": {
+      "en": "On",
+      "zh": "开",
+      "text": "Activé"
+    },
+    "PowerManager.Texts.Page.off": {
+      "en": "Off",
+      "zh": "关",
+      "text": "Désactivé"
+    },
+    "PowerManager.Texts.Page.low": {
+      "en": "Low priority",
+      "zh": "低优先级",
+      "text": "Priorité basse"
+    },
+    "PowerManager.Texts.Page.shed": {
+      "en": "Switched off to save the battery",
+      "zh": "为节省电量已关闭",
+      "text": "Éteint pour économiser la batterie"
+    },
+    "PowerManager.Texts.Page.managed": {
+      "en": "Controlled by Defense Manager",
+      "zh": "由 Defense Manager 控制",
+      "text": "Géré par Defense Manager"
+    },
+    "PowerManager.Texts.Page.shedNote": {
+      "en": "Low-priority devices switch off below {0}% battery during a power cut, and back on at {1}%.",
+      "zh": "停电期间电量低于 {0}% 时关闭低优先级设备，回到 {1}% 时重新开启。",
+      "text": "Pendant une coupure de courant, les appareils à priorité basse s'éteignent sous {0} % de batterie et se rallument à {1} %."
+    },
+    "PowerManager.Texts.Page.shedOffNote": {
+      "en": "Load shedding is off. Turn it on in Settings.",
+      "zh": "负载削减已关闭。可在设置中开启。",
+      "text": "Le délestage est désactivé. Activez-le dans les Paramètres."
+    },
+    "PowerManager.Texts.Page.fuelOrder": {
+      "en": "Fuel order",
+      "zh": "燃料顺序",
+      "text": "Ordre des combustibles"
+    },
+    "PowerManager.Texts.Page.fuelNote": {
+      "en": "Refuelling takes fuel from home storage in this order, top first. Items not on the list are never used.",
+      "zh": "加燃料时按此顺序从家中储物取用，从上往下。不在列表中的物品不会被使用。",
+      "text": "Le ravitaillement prend le combustible dans les rangements de la maison dans cet ordre, en partant du haut. Les objets absents de la liste ne sont jamais utilisés."
+    },
+    "PowerManager.Texts.Page.inStorage": {
+      "en": "{0} in storage",
+      "zh": "储物中 {0} 个",
+      "text": "Rangements : {0}"
+    },
+    "PowerManager.Texts.Page.fuelInfo": {
+      "en": "{0} in storage, burn value {1}",
+      "zh": "储物中 {0} 个，燃烧值 {1}",
+      "text": "{0} en rangement, valeur de combustion {1}"
+    },
+    "PowerManager.Texts.Page.up": {
+      "en": "Up",
+      "zh": "上移",
+      "text": "Haut"
+    },
+    "PowerManager.Texts.Page.down": {
+      "en": "Down",
+      "zh": "下移",
+      "text": "Bas"
+    },
+    "PowerManager.Texts.Page.removeFuel": {
+      "en": "Remove",
+      "zh": "移除",
+      "text": "Retirer"
+    },
+    "PowerManager.Texts.Page.addFuel": {
+      "en": "Add",
+      "zh": "添加",
+      "text": "Ajouter"
+    },
+    "PowerManager.Texts.Page.otherFuel": {
+      "en": "Add fuel",
+      "zh": "添加燃料",
+      "text": "Ajouter un combustible"
+    },
+    "PowerManager.Texts.Page.noOtherFuel": {
+      "en": "Every burnable item is already on the fuel list.",
+      "zh": "所有可燃物品都已在燃料列表中。",
+      "text": "Tous les objets combustibles sont déjà dans la liste."
+    },
+    "PowerManager.Texts.Page.emptyOrder": {
+      "en": "The fuel list is empty, so refuelling has nothing to use.",
+      "zh": "燃料列表为空，加燃料时没有物品可用。",
+      "text": "La liste de combustibles est vide, donc il n'y a rien pour ravitailler."
+    },
+    "PowerManager.Texts.Page.setControls": {
+      "en": "Controls",
+      "zh": "控制",
+      "text": "Commandes"
+    },
+    "PowerManager.Texts.Page.setKey": {
+      "en": "Open the panel",
+      "zh": "打开面板",
+      "text": "Ouvrir le panneau"
+    },
+    "PowerManager.Texts.Page.setKeyDesc": {
+      "en": "The key that opens and closes this panel.",
+      "zh": "打开和关闭此面板的按键。",
+      "text": "La touche qui ouvre et ferme ce panneau."
+    },
+    "PowerManager.Texts.Page.keyNone": {
+      "en": "None",
+      "zh": "无",
+      "text": "Aucune"
+    },
+    "PowerManager.Texts.Page.setAutoRefuel": {
+      "en": "Auto-refuel",
+      "zh": "自动加燃料",
+      "text": "Ravitaillement auto"
+    },
+    "PowerManager.Texts.Page.setAutoRefuelDesc": {
+      "en": "Fill a running generator, or one set to auto-start, from home storage when its fuel runs low.",
+      "zh": "运行中或设为自动启动的发电机燃料不足时，从家中储物自动加满。",
+      "text": "Fait le plein d'un générateur en marche, ou en démarrage auto, depuis les rangements de la maison quand son combustible baisse."
+    },
+    "PowerManager.Texts.Page.setAutoMinutes": {
+      "en": "Refuel below",
+      "zh": "低于此时间时加燃料",
+      "text": "Ravitailler sous"
+    },
+    "PowerManager.Texts.Page.setAutoMinutesDesc": {
+      "en": "Auto-refuel when a generator has less than this many in-game minutes of fuel left.",
+      "zh": "发电机剩余燃料少于这么多游戏分钟时自动加燃料。",
+      "text": "Ravitaille automatiquement un générateur quand il lui reste moins de combustible que ce nombre de minutes de jeu."
+    },
+    "PowerManager.Texts.Page.setShedding": {
+      "en": "Load shedding",
+      "zh": "负载削减",
+      "text": "Délestage"
+    },
+    "PowerManager.Texts.Page.setShedBelow": {
+      "en": "Battery level",
+      "zh": "电量",
+      "text": "Niveau de batterie"
+    },
+    "PowerManager.Texts.Page.setShedBelowDesc": {
+      "en": "During a power cut, low-priority devices switch off below this battery level. 0 turns load shedding off.",
+      "zh": "停电期间电量低于此值时关闭低优先级设备。0 为关闭负载削减。",
+      "text": "Pendant une coupure de courant, les appareils à priorité basse s'éteignent sous ce niveau de batterie. 0 désactive le délestage."
+    },
+    "PowerManager.Texts.Page.percent": {
+      "en": "{0}%",
+      "zh": "{0}%",
+      "text": "{0} %"
+    },
+    "PowerManager.Texts.Page.keyClose": {
+      "en": "{0} or Esc to close",
+      "zh": "按 {0} 或 Esc 关闭",
+      "text": "{0} ou Échap pour fermer"
+    },
+    "PowerManager.Texts.Page.escClose": {
+      "en": "Esc to close",
+      "zh": "按 Esc 关闭",
+      "text": "Échap pour fermer"
+    },
+    "PowerManager.about.Name": {
+      "en": "Power Manager",
+      "zh": "电力管理",
+      "text": "Power Manager"
+    },
+    "PowerManager.about.Description": {
+      "en": "One panel for your home's power, opened from a HUD button. Start and stop every generator, set auto-start, and refuel them from home storage in your own fuel order, junk paper first. Shows battery charge with the time until it runs empty or full, switches devices on and off, and turns low-priority devices off when the battery runs low during a power cut. It also has the battery, device power, power cut and solar settings, plus wind settings when Wind Power is installed.",
+      "zh": "一个面板管理家里的电力，用 HUD 按钮打开。启动和关闭所有发电机，设置自动启动，并按你定的燃料顺序从家里的储物中添加燃料，先烧没用的纸张。显示蓄电池电量以及耗尽或充满还要多久，可开关各个电器，停电期间电量低时自动关闭低优先级电器。蓄电池、电器耗电、停电和太阳能的设置也在这里，装了 Wind Power 时还有风力设置。",
+      "text": "Un seul panneau pour l'énergie de votre maison, ouvert depuis un bouton du HUD. Démarrez et arrêtez tous les générateurs, réglez leur démarrage auto et ravitaillez-les depuis les rangements de la maison dans votre propre ordre de combustibles, en commençant par les papiers inutiles. Affiche la charge de la batterie et le temps avant qu'elle soit vide ou pleine, allume et éteint les appareils, et éteint ceux à priorité basse quand la batterie est faible pendant une coupure de courant. Contient aussi les réglages de la batterie, de la consommation des appareils, des coupures de courant et du solaire, ainsi que ceux du vent si Wind Power est installé."
+    },
+    "PowerManager.config.Controls.PanelKey": {
+      "en": "Key that opens and closes the Power Manager panel. Unbound by default: the lightning button in the bottom-left corner of the screen opens the panel. Set a key here to open it from the keyboard too.",
+      "zh": "打开和关闭 Power Manager 面板的按键。默认不绑定：屏幕左下角的闪电按钮可以打开面板。在这里设置按键后，也可以用键盘打开。",
+      "text": "Touche qui ouvre et ferme le panneau de Power Manager. Non assignée par défaut : le bouton éclair en bas à gauche de l'écran ouvre le panneau. Choisissez une touche ici pour l'ouvrir aussi au clavier."
+    },
+    "PowerManager.config.Fuel.Order": {
+      "en": "The items used to refuel generators, by item id, first used first. Items not on the list are never used. Easiest to change in the panel.",
+      "zh": "用来给发电机添加燃料的物品（物品编号），排在前面的先用。不在列表中的物品永远不会被使用。在面板中修改最方便。",
+      "text": "Les objets utilisés pour ravitailler les générateurs, par id d'objet, les premiers de la liste d'abord. Les objets absents de la liste ne sont jamais utilisés. Le plus simple est de la modifier dans le panneau."
+    },
+    "PowerManager.config.Generators.AutoRefuel": {
+      "en": "Refuels a running generator, or one set to auto-start, from home storage when it has less than AutoRefuelMinutes of fuel left. It uses the fuel order. Off by default.",
+      "zh": "运行中或设为自动启动的发电机剩余燃料少于 AutoRefuelMinutes 时，自动按燃料顺序从家里的储物中添加燃料。默认关闭。",
+      "text": "Ravitaille depuis les rangements de la maison un générateur en marche, ou en démarrage auto, quand il lui reste moins de AutoRefuelMinutes de combustible. Suit l'ordre des combustibles. Désactivé par défaut."
+    },
+    "PowerManager.config.Generators.AutoRefuelMinutes": {
+      "en": "With AutoRefuel on, a generator with less than this many in-game minutes of fuel left is refuelled. 60 by default, from 10 to 1440.",
+      "zh": "开启 AutoRefuel 时，剩余燃料少于这么多游戏分钟的发电机会被添加燃料。默认 60，可设为 10 到 1440。",
+      "text": "Quand AutoRefuel est activé, un générateur est ravitaillé s'il lui reste moins de combustible que ce nombre de minutes de jeu. 60 par défaut, de 10 à 1440."
+    },
+    "PowerManager.config.Generators.GeneratorEfficiency": {
+      "en": "How much power fuel generators make from the same fuel: 2 is twice the power from each unit of fuel, 0.5 is half. How fast they burn fuel is FuelBurn. From 0.1 to 100: 0 or less counts as 1, between 0 and 0.1 counts as 0.1, more than 100 counts as 100.",
+      "zh": "燃油发电机消耗相同燃料时的发电量：2 为每份燃料发出两倍电力，0.5 为一半。燃料消耗速度由 FuelBurn 设置。范围 0.1 到 100：0 或更小按 1 计算，0 到 0.1 之间按 0.1 计算，大于 100 按 100 计算。",
+      "text": "Quantité d'énergie que les générateurs à combustible tirent du même combustible : 2 donne deux fois plus d'énergie par unité de combustible, 0.5 la moitié. La vitesse à laquelle ils le brûlent est FuelBurn. De 0.1 à 100 : 0 ou moins compte comme 1, entre 0 et 0.1 compte comme 0.1, plus de 100 compte comme 100."
+    },
+    "PowerManager.config.Generators.FuelBurn": {
+      "en": "How fast fuel generators burn fuel: 2 burns it twice as fast, 0.5 makes it last twice as long. From 0.25 to 100000. 0 or less counts as 1.",
+      "zh": "燃油发电机消耗燃料的速度：2 为两倍消耗，0.5 让燃料多用一倍时间。范围 0.25 到 100000，0 或更小按 1 计算。",
+      "text": "Vitesse à laquelle les générateurs à combustible brûlent leur combustible : 2 le brûle deux fois plus vite, 0.5 le fait durer deux fois plus longtemps. De 0.25 à 100000. 0 ou moins compte comme 1."
+    },
+    "PowerManager.config.Interface.UiScale": {
+      "en": "How big Power Manager's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Power Manager 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Taille des fenêtres, panneaux et messages de Power Manager, en pourcentage, de 75 à 200. Mettez 0 pour utiliser le réglage UiScale d'Exiled's Toolkit."
+    },
+    "PowerManager.config.Power.BatteryMultiplier": {
+      "en": "Batteries hold this many times their normal power: 2 holds twice as much. 1 is the default. Lowering it drops any stored power above the new size.",
+      "zh": "蓄电池的容量为正常容量的这么多倍：2 为两倍。1 为默认值。调低后，超出新容量的储存电量会丢失。",
+      "text": "Multiplie la capacité normale des batteries : 2 stocke deux fois plus. 1 par défaut. Si vous baissez la valeur, l'énergie stockée au-delà de la nouvelle capacité est perdue."
+    },
+    "PowerManager.config.Power.DevicePowerUse": {
+      "en": "How much power switched-on devices use, as a multiple of their normal use: 0.5 is half. Cooking and shredding jobs, the compressor, defense devices firing and the signal station are not changed. 1 is the default.",
+      "zh": "开启的电器消耗的电量，为正常耗电的倍数：0.5 为一半。烹饪和粉碎工作、压缩机、防御设施开火和信号站的耗电不变。1 为默认值。",
+      "text": "Multiplie la consommation normale des appareils allumés : 0.5 la réduit de moitié. La cuisson, le broyage, le compresseur, les tirs des appareils de défense et la station de signal ne changent pas. 1 par défaut."
+    },
+    "PowerManager.config.Power.PowerCutDelay": {
+      "en": "How many days later than normal the city power is cut. 0 is the default. A cut that already happened stays.",
+      "zh": "市电被切断（剧情事件「停电开始」）比正常推迟的天数。0 为默认值。已经停电的不会恢复。",
+      "text": "Nombre de jours de retard de la coupure du courant de la ville par rapport à la normale. 0 par défaut. Une coupure qui a déjà eu lieu reste."
+    },
+    "PowerManager.config.Power.NoPowerCut": {
+      "en": "The city power is never cut, so the house keeps grid power all game. The story events that follow the cut never come, and the diesel generator cannot be started. A cut that already happened stays. Off by default.",
+      "zh": "市电永远不会被切断（剧情事件「停电开始」不会出现），房子整局都有市电。停电之后的剧情事件不会出现，柴油发电机也无法启动。已经停电的不会恢复。默认关闭。",
+      "text": "Le courant de la ville n'est jamais coupé, donc la maison le garde toute la partie. Les événements de l'histoire qui suivent la coupure n'arrivent jamais, et le générateur diesel ne peut pas être démarré. Une coupure qui a déjà eu lieu reste. Désactivé par défaut."
+    },
+    "PowerManager.config.Power.NoBlackoutPanic": {
+      "en": "Power cuts at night no longer bring Blackout panic and its morale loss. A panic already running clears within ten in-game minutes. Off by default.",
+      "zh": "夜间停电不会再带来「停电恐慌」及其心态下降。已有的停电恐慌会在游戏内十分钟内消除。默认关闭。",
+      "text": "Les coupures de courant la nuit ne provoquent plus « Panique de la coupure » ni sa perte de moral. Une panique déjà en cours disparaît en moins de dix minutes de jeu. Désactivé par défaut."
+    },
+    "PowerManager.config.Shedding.ShedBelow": {
+      "en": "During a power cut, devices marked low priority in the panel switch off when the battery falls below this percent, and back on once it is 10 points above. 0 turns this off. 20 by default, from 0 to 90.",
+      "zh": "停电期间，蓄电池电量低于这个百分比时，在面板中标为低优先级的电器会被关闭，电量回升到高出 10 个百分点后重新打开。0 为关闭此功能。默认 20，可设为 0 到 90。",
+      "text": "Pendant une coupure de courant, les appareils marqués priorité basse dans le panneau s'éteignent quand la batterie passe sous ce pourcentage, et se rallument une fois qu'elle est 10 points au-dessus. 0 désactive cette fonction. 20 par défaut, de 0 à 90."
+    },
+    "PowerManager.config.Solar.SolarMultiplier": {
+      "en": "Solar panels make this many times their normal power. 1 is the default.",
+      "zh": "太阳能板的发电量为正常发电量的这么多倍。1 为默认值。",
+      "text": "Multiplie la production normale des panneaux solaires. 1 par défaut."
+    },
+    "PowerManager.config.Solar.BadWeatherOutput": {
+      "en": "In storms and heavy rain, solar panels make nothing. This gives them a share of a cloudy day's power instead: 0.5 is half, 1 is a full cloudy day. 0 is the default.",
+      "zh": "在暴雨等恶劣天气中，太阳能板不发电。此项让它们发出阴天发电量的一部分：0.5 为一半，1 为与阴天相同。0 为默认值。",
+      "text": "Pendant les tempêtes et les fortes pluies, les panneaux solaires ne produisent rien. Ce réglage leur donne à la place une partie de l'énergie d'un jour nuageux : 0.5 donne la moitié, 1 autant qu'un jour nuageux. 0 par défaut."
+    },
+    "PowerManager.config.Wind.WindMultiplier": {
+      "en": "Wind Power's turbines make this many times their normal power. 1 leaves them as they are. The game's wind generators don't change. Shown only with Wind Power installed.",
+      "zh": "Wind Power 的风机的发电量为原本的这么多倍。1 为原本的数值。游戏里的风力发电机不受影响。只在安装了 Wind Power 时显示。",
+      "text": "Multiplie la production normale des éoliennes de Wind Power. 1 les laisse telles quelles. Les éoliennes du jeu ne changent pas. Affiché seulement si Wind Power est installé."
+    },
+    "PowerManager.config.Wind.SmogOutput": {
+      "en": "In Heavy Smog the air is still and Wind Power's turbines make nothing. This gives them a share of a Clear day's wind instead: 0.5 is half, 1 is a full Clear day. 0 leaves them still. It does nothing while Wind Power's UseGameWind setting is on, which is its default, because a Clear day has no wind in the game. Once Wind Power's HeavySmog setting is above 0, that wind is used instead. Shown only with Wind Power installed.",
+      "zh": "「大雾霾天」没有风，Wind Power 的风机不发电。此项让它们获得「晴天」风力的一部分：0.5 为一半，1 为与「晴天」相同。0 为不转。Wind Power 的「UseGameWind」开启时（默认开启）此项无效，因为游戏里「晴天」没有风。Wind Power 的 HeavySmog 设置大于 0 时，改用那个风力。只在安装了 Wind Power 时显示。",
+      "text": "Par smog épais, il n'y a pas de vent et les éoliennes de Wind Power ne produisent rien. Ce réglage leur donne à la place une partie du vent d'un jour dégagé : 0.5 donne la moitié, 1 autant qu'un jour dégagé. 0 les laisse à l'arrêt. Il n'a aucun effet tant que le réglage UseGameWind de Wind Power est activé, ce qui est le cas par défaut, car un jour dégagé n'a pas de vent dans le jeu. Si le réglage HeavySmog de Wind Power est au-dessus de 0, c'est ce vent qui est utilisé. Affiché seulement si Wind Power est installé."
+    }
+  }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.11
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- In English, the panel says "Running now" where it said "Running".
+
 ## 0.5.10
 
 - Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.48.0 or newer.

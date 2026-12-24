@@ -31,7 +31,7 @@ The panel key is unbound by default: the HUD button opens the panel. Set PanelKe
 
 Every button does the same start, stop, auto-start, refuel or switch that the game's menus do, and refuelling uses the items up. The mod writes nothing into your save file. You can remove it at any time, and generators and devices stay as they are.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -109,7 +109,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-PowerMana
 
 每个按钮的启动、关闭、自动启动、加燃料和开关都和游戏菜单里的完全一样，加燃料也会真的消耗物品。模组不会往存档里写入任何数据。你可以随时移除它，发电机和设备会保持原样。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
