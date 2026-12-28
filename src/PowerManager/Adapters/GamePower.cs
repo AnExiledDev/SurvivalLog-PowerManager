@@ -122,7 +122,7 @@ internal sealed class GamePower : IPowerGame
             if (game == null || game.Value.World._PowerManager is not { } power) return PowerDetails.None;
 
             var (_, config, agents) = game.Value;
-            var lists = Facilities.Parse(power.CollectFacilitiesJson(0, out _));
+            var lists = Facilities.Parse(power.CollectFacilitiesJson(0, power.BuildSignalStationRow(out _), out _));
             var generatorIds = new HashSet<long>();
             var making = new Dictionary<long, int>();
 
