@@ -108,6 +108,8 @@ var FakeElement = class {
 
   setAttribute(name, value) { this.attrs[name] = String(value); }
 
+  blur() { fire(this, 'focusout'); }
+
   removeAttribute(name) { delete this.attrs[name]; }
 
   addEventListener(type, listener) {

@@ -43,6 +43,7 @@ internal sealed class PanelSession
     private static readonly Func<bool> IsTyping = () => ExiledToolkit.Typing.IsActive;
     private readonly Dictionary<int, string> _names = new();
 
+    private readonly WebKeyboard _keyboard = new();
     private bool? _namesInChinese;
     private IReadOnlyList<ViewPart>? _shownView;
     private PowerDetails _details = PowerDetails.None;
@@ -303,7 +304,12 @@ internal sealed class PanelSession
                 _log($"setting {setting.Change}: {message}");
                 Status(new Outcome(message));
                 break;
+            case PageCommand.Focus focus:
+                if (focus.IsTyping) _keyboard.Claim();
+                else _keyboard.Release();
+                return;
             case PageCommand.Ready:
+                _keyboard.Release();
                 _log("page script ready");
                 _page.ForgetWords();
                 _sentLive = null;
@@ -419,6 +425,7 @@ internal sealed class PanelSession
         _fuelItems = NoItems;
         _shownView = null;
         _scene = null;
+        _keyboard.Release();
         InputGate.Closed(WindowName);
         _page.Close();
     }

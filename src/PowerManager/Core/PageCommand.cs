@@ -59,6 +59,9 @@ public abstract record PageCommand
     /// <summary>A change on the panel's Settings tab.</summary>
     public sealed record Setting(SettingChange Change) : PageCommand;
 
+    /// <summary>A text box in the window took the keyboard (true) or let it go (false).</summary>
+    public sealed record Focus(bool IsTyping) : PageCommand;
+
     /// <summary>The page script just installed itself.</summary>
     public sealed record Ready : PageCommand;
 
@@ -85,6 +88,7 @@ public abstract record PageCommand
         {
             ("toggle", 1) => new Toggle(),
             ("close", 1) => new Close(),
+            ("focus", 2) when parts[1] is "0" or "1" => new Focus(parts[1] == "1"),
             ("start", 2) when TryId(parts[1], out var id) => new Start(id),
             ("stop", 2) when TryId(parts[1], out var id) => new Stop(id),
             ("startall", 1) => new StartAll(),

@@ -460,7 +460,7 @@ public class PageScriptTests
 
         page.Type("find", "fridge");
         page.Click("panelButton('room', '0')");
-        Assert.Equal(new long[] { 2 }, Assert.IsType<PageCommand.Devices>(page.Sent.Single()).Ids);
+        Assert.Equal(new long[] { 2 }, page.Sent.OfType<PageCommand.Devices>().Single().Ids);
 
         page.Type("find", "zzz");
         Assert.Contains("Nothing matches.", Seen(page));
@@ -526,5 +526,19 @@ public class PageScriptTests
 
         Assert.True(page.Is("panel().querySelectorAll('.pm-dev').every(function (row, i) { return row === rows[i]; })"));
         Assert.True(page.Is("panelButton('device', '2|1')"));
+    }
+
+    [Fact]
+    public void Typing_in_the_search_box_asks_for_the_keyboard_and_closing_gives_it_back()
+    {
+        var page = OpenPanel(View());
+
+        page.Type("find", "lamp");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Focus(true) }, page.Sent.Where(command => command is PageCommand.Focus));
+
+        page.Run("window.__slpower.close()");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Focus(true), new PageCommand.Focus(false) }, page.Sent.Where(command => command is PageCommand.Focus));
     }
 }
