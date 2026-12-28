@@ -76,6 +76,30 @@ public sealed class PowerRun
 
     public void Switch(long id, bool isOn) => _jobs.AddLast(new Job.Switch(id, isOn, SwitchRole.Player));
 
+    /// <summary>
+    /// The player's press for a whole room: one device a frame, as the game recounts the home's power at each switch.
+    /// A device the game runs only while somebody uses it is not switched on, as it would draw power unused.
+    /// </summary>
+    public Outcome SwitchAll(PowerScene scene, IReadOnlyCollection<long> ids, bool isOn, Func<long, bool> isOnlyInUse, bool isChinese)
+    {
+        if (scene.Battery.IsLocked) return new Outcome(Texts.Locked.Pick(isChinese));
+
+        var wanted = new HashSet<long>(ids);
+        var count = 0;
+
+        foreach (var device in scene.Devices)
+        {
+            if (!wanted.Contains(device.Id) || device.IsManaged || device.IsOn == isOn || isOn && isOnlyInUse(device.Id)) continue;
+
+            _jobs.AddLast(new Job.Switch(device.Id, isOn, SwitchRole.PlayerGroup));
+            count++;
+        }
+
+        if (count == 0) return new Outcome(Texts.NothingToSwitch.Pick(isChinese));
+
+        return new Outcome((isOn ? Texts.SwitchingOn : Texts.SwitchingOff).Say(isChinese, count));
+    }
+
     /// <summary>Marks a device low priority, or back to normal. Takes effect at once, with no game call.</summary>
     public Outcome MarkLow(PowerScene scene, long id, bool isLow, bool isChinese)
     {
@@ -392,6 +416,10 @@ public sealed class PowerRun
     private enum SwitchRole
     {
         Player,
+
+        /// <summary>One of a room's devices. The press said what it does, so each device goes quietly.</summary>
+        PlayerGroup,
+
         Shed,
         Restore,
     }

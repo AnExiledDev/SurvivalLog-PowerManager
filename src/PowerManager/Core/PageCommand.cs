@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace PowerManagerMod.Core;
@@ -41,6 +42,9 @@ public abstract record PageCommand
     public sealed record RefuelAll : PageCommand;
 
     public sealed record Device(long Id, bool IsOn) : PageCommand;
+
+    /// <summary>Several devices at once, the ones the window lists in a room.</summary>
+    public sealed record Devices(IReadOnlyList<long> Ids, bool IsOn) : PageCommand;
 
     public sealed record Low(long Id, bool IsLow) : PageCommand;
 
@@ -91,6 +95,7 @@ public abstract record PageCommand
             ("refuel", 2) when TryId(parts[1], out var id) => new Refuel(id),
             ("refuelall", 1) => new RefuelAll(),
             ("device", 3) when TryId(parts[1], out var id) && TryFlag(parts[2], out var isOn) => new Device(id, isOn),
+            ("devices", 3) when TryIds(parts[1], out var ids) && TryFlag(parts[2], out var isOn) => new Devices(ids, isOn),
             ("low", 3) when TryId(parts[1], out var id) && TryFlag(parts[2], out var isLow) => new Low(id, isLow),
             ("fuelup", 2) when TryConfigId(parts[1], out var configId) => new FuelUp(configId),
             ("fueldown", 2) when TryConfigId(parts[1], out var configId) => new FuelDown(configId),
@@ -105,6 +110,22 @@ public abstract record PageCommand
     }
 
     private static bool TryId(string text, out long id) => long.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out id);
+
+    private static bool TryIds(string text, out IReadOnlyList<long> ids)
+    {
+        var found = new List<long>();
+
+        ids = found;
+
+        foreach (var part in text.Split(','))
+        {
+            if (!TryId(part, out var id)) return false;
+
+            found.Add(id);
+        }
+
+        return true;
+    }
 
     private static bool TryConfigId(string text, out int configId) => int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out configId) && configId > 0;
 

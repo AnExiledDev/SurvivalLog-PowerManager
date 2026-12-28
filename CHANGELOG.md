@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0
+
+- The window has a new look, the same as Cooking Hub and Crafting Hub. The battery and the buttons for all generators are on the left, everything that makes power is in the middle, and your devices are on the right.
+- Devices are grouped by room, with their pictures. Each room shows how much power it uses and has All off and All on buttons.
+- You can search your devices, or show only the ones that are on, low priority, switched off to save the battery or without power.
+- Solar panels, wind generators and batteries are listed too, with what they make or hold. A source that makes nothing says why.
+- When your home runs out of power, the window says how much you need before it comes back.
+- The Power and Fuel tabs show how long the fuel in your storage lasts, and the Fuel tab marks which item is used next. You can search the fuel you can add.
+- Needs Exiled's Toolkit 0.51.0 or newer.
+- Made for Survival Log 1.2.25264.
+
 ## 0.5.11
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

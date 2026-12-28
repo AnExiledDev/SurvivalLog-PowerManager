@@ -198,6 +198,37 @@ public class PowerRunTests
         Assert.Equal(new[] { "The game would not switch Lamp." }, game.RunAll(run));
     }
 
+    /// <summary>The game recounts the home's power at every switch, so a room goes one device a frame.</summary>
+    [Fact]
+    public void A_room_is_switched_one_device_a_frame_with_one_line_for_all()
+    {
+        var (game, run) = Home();
+
+        for (var id = 1; id <= 3; id++) game.Devices.Add(new Device(id, new DeviceKey(id, 0, 0, 0), "Lamp", id != 3, 5f));
+
+        game.Devices.Add(new Device(4, new DeviceKey(4, 0, 0, 0), "Turret", true, 5f, IsManaged: true));
+        run.Book.Shed.Add(new DeviceKey(1, 0, 0, 0));
+
+        Assert.Equal("Switching off 2 devices.", run.SwitchAll(game.Read(), new long[] { 1, 2, 3, 4 }, false, _ => false, false).Text);
+        Assert.Null(run.Step(game.Read(), 0f, isChinese: false));
+        Assert.Single(game.Calls);
+        Assert.Empty(game.RunAll(run));
+        Assert.Equal(new[] { "switch 1 False", "switch 2 False" }, game.Calls);
+        // The player switched it, so load shedding no longer turns it back on.
+        Assert.Empty(run.Book.Shed);
+    }
+
+    [Fact]
+    public void Switching_a_room_on_skips_what_runs_only_while_in_use()
+    {
+        var (game, run) = Home();
+
+        game.Devices.Add(new Device(1, LampKey, "Treadmill", false, 5f));
+
+        Assert.Equal("There is nothing to switch here.", run.SwitchAll(game.Read(), new long[] { 1 }, true, _ => true, false).Text);
+        Assert.False(run.HasWork);
+    }
+
     [Fact]
     public void A_defense_manager_device_cannot_be_marked_or_switched()
     {

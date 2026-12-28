@@ -88,10 +88,10 @@ public class FuelLinesTests
     }
 
     [Fact]
-    public void The_view_sends_each_lines_burn_value()
+    public void The_view_sends_each_lines_picture_count_and_burn_value()
     {
-        var json = PowerView.FuelJson(new[] { new FuelLine(42001, "Receipt", 2, 300) }, new[] { new FuelLine(40000, "Diesel", 0, 48000) });
+        var json = PowerView.FuelJson(new[] { new FuelLine(42001, "Receipt", 2, 300, "r.png"), new FuelLine(40000, "Diesel", 0, 48000) });
 
-        Assert.Equal("\"order\":[{\"cfg\":42001,\"name\":\"Receipt\",\"n\":2,\"burn\":300}],\"spare\":[{\"cfg\":40000,\"name\":\"Diesel\",\"n\":0,\"burn\":48000}]", json);
+        Assert.Equal("[{\"cfg\":42001,\"name\":\"Receipt\",\"icon\":\"r.png\",\"n\":2,\"burn\":300},{\"cfg\":40000,\"name\":\"Diesel\",\"icon\":\"\",\"n\":0,\"burn\":48000}]", json);
     }
 }

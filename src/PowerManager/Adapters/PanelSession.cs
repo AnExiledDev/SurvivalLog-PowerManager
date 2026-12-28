@@ -23,6 +23,7 @@ internal sealed class PanelSession
     private const float LiveSeconds = 1f;
     private const float LiveOffset = 0.25f;
     private const float FuelSeconds = 2f;
+    private const float DetailsSeconds = 2f;
     private const float AutoSeconds = 5f;
     private const float AutoOffset = 1.4f;
 
@@ -43,8 +44,11 @@ internal sealed class PanelSession
     private readonly Dictionary<int, string> _names = new();
 
     private bool? _namesInChinese;
-    private string _shownView = "";
+    private IReadOnlyList<ViewPart>? _shownView;
+    private PowerDetails _details = PowerDetails.None;
+    private PowerScene? _scene;
     private float _nextRefreshAt;
+    private float _nextDetailsAt;
     private float _nextLiveAt = LiveOffset;
     private float _nextFuelAt;
     private float _nextAutoAt = AutoOffset;
@@ -58,7 +62,8 @@ internal sealed class PanelSession
 
     // The fuel tab's JSON and what it was built from, so it is rebuilt only when the order, the storage read, the item
     // list or the language changed.
-    private string _fuelJson = "";
+    private string _orderJson = "[]";
+    private string _spareJson = "[]";
     private FuelOrder? _fuelJsonOrder;
     private IReadOnlyList<FuelStack>? _fuelJsonStock;
     private IReadOnlyList<FuelItem>? _fuelJsonItems;
@@ -83,6 +88,7 @@ internal sealed class PanelSession
     {
         var now = PowerTicker.Now();
         _page.KeepInstalled(now);
+        _game.WarmUpIcons();
 
         while (_messages.TryTake(out var message)) HandleSafely(PageCommand.Parse(message));
 
@@ -110,7 +116,11 @@ internal sealed class PanelSession
 
         Work(now);
 
-        if (_isOpen && now >= _nextRefreshAt) PushView(now);
+        if (!_isOpen) return;
+
+        // Two reads that each walk the home's furniture, so they never share a frame.
+        if (now >= _nextRefreshAt) PushView(now);
+        else if (now >= _nextDetailsAt && _scene != null) ReadDetails(now);
     }
 
     /// <summary>
@@ -130,7 +140,11 @@ internal sealed class PanelSession
                 Report(_run.Step(scene, now, GameLanguage.IsChinese()));
                 SaveMarks();
 
-                if (!_run.HasWork) _nextRefreshAt = 0f;
+                if (!_run.HasWork)
+                {
+                    _nextRefreshAt = 0f;
+                    _nextDetailsAt = 0f;
+                }
 
                 return;
             }
@@ -183,6 +197,7 @@ internal sealed class PanelSession
 
             _load = scene.Load;
             _run.Clear();
+            _game.ForgetPlaces();
         }
 
         _store.Follow(SaveSlot.CurrentKey(), _run);
@@ -251,6 +266,9 @@ internal sealed class PanelSession
             case PageCommand.Device device:
                 _run.Switch(device.Id, device.IsOn);
                 break;
+            case PageCommand.Devices devices:
+                PressOnScene(scene => _run.SwitchAll(scene, devices.Ids, devices.IsOn, _details.OnlyInUse.Contains, isChinese));
+                break;
             case PageCommand.StartAll:
                 PressOnScene(scene => _run.StartAll(scene, isChinese));
                 break;
@@ -296,7 +314,7 @@ internal sealed class PanelSession
                 _page.Install();
                 return;
             case PageCommand.Resend:
-                _shownView = "";
+                _shownView = null;
                 break;
             case PageCommand.Unknown unknown:
                 _log("page said: " + unknown.Text);
@@ -386,8 +404,9 @@ internal sealed class PanelSession
         _isOpen = true;
         _nextFuelAt = 0f;
         InputGate.Opened(WindowName);
-        _shownView = ReadView(PowerTicker.Now());
-        _page.Open(_shownView);
+        // Furniture may have moved since the window was last open.
+        _game.ForgetPlaces();
+        ShowAll();
         _log("panel opened");
     }
 
@@ -398,61 +417,85 @@ internal sealed class PanelSession
         _isOpen = false;
         _stock = NoStock;
         _fuelItems = NoItems;
+        _shownView = null;
+        _scene = null;
         InputGate.Closed(WindowName);
         _page.Close();
     }
 
-    /// <summary>Sends the view only when it changed, so an idle panel costs one read a second and nothing more.</summary>
+    /// <summary>Sends only the parts that changed, so an idle window costs its reads and nothing more.</summary>
     private void PushView(float now)
     {
         var view = ReadView(now);
+        var changes = PowerView.Changes(view, _shownView);
 
-        if (view == _shownView) return;
-
-        if (_page.Show(view)) _shownView = view;
+        if (changes != null && _page.Show(changes)) _shownView = view;
     }
 
     /// <summary>A reloaded web view starts with the panel shut, so a panel the game side thinks is open is drawn again.</summary>
     private void ReopenAfterReload()
     {
-        if (!_isOpen) return;
-
-        _shownView = ReadView(PowerTicker.Now());
-        _page.Open(_shownView);
+        if (_isOpen) ShowAll();
     }
 
-    private string ReadView(float now)
+    /// <summary>Opens the window with everything in it, so nothing pops in a moment later.</summary>
+    private void ShowAll()
+    {
+        var now = PowerTicker.Now();
+
+        _scene = Scene();
+
+        if (_scene != null) ReadDetails(now);
+
+        var view = ReadView(now);
+
+        _page.Open(PowerView.Changes(view, null) ?? "{}");
+        _shownView = view;
+    }
+
+    private void ReadDetails(float now)
+    {
+        _nextDetailsAt = now + DetailsSeconds;
+
+        if (_scene == null) return;
+
+        _details = _game.Details(_scene);
+    }
+
+    private IReadOnlyList<ViewPart> ReadView(float now)
     {
         _nextRefreshAt = now + RefreshSeconds;
+        _scene = Scene();
 
-        var scene = Scene();
+        if (_scene == null) _details = PowerDetails.None;
 
         if (now >= _nextFuelAt)
         {
             _nextFuelAt = now + FuelSeconds;
-            _stock = scene == null ? NoStock : _game.Fuel();
-            _fuelItems = scene == null ? NoItems : _game.FuelItems();
+            _stock = _scene == null ? NoStock : _game.Fuel();
+            _fuelItems = _scene == null ? NoItems : _game.FuelItems();
         }
 
-        return PowerView.Json(scene, _run.Book.Low, _run.Book.Shed, _isRefuelling, FuelJson(), _config.Read(KeyName()));
+        ReadFuelJson();
+
+        return PowerView.Parts(_scene, _details, _run.Book.Low, _run.Book.Shed, _isRefuelling, _orderJson, _spareJson, _config.Read(KeyName()));
     }
 
-    private string FuelJson()
+    private void ReadFuelJson()
     {
         var order = _config.Order;
         var isChinese = GameLanguage.IsChinese();
 
-        if (ReferenceEquals(order, _fuelJsonOrder) && ReferenceEquals(_stock, _fuelJsonStock) && ReferenceEquals(_fuelItems, _fuelJsonItems) && isChinese == _fuelJsonInChinese) return _fuelJson;
+        if (ReferenceEquals(order, _fuelJsonOrder) && ReferenceEquals(_stock, _fuelJsonStock) && ReferenceEquals(_fuelItems, _fuelJsonItems) && isChinese == _fuelJsonInChinese) return;
 
-        var (listed, spare) = PowerView.FuelLines(order, _stock, _fuelItems, _itemName);
+        var (listed, spare) = PowerView.FuelLines(order, _stock, _fuelItems, _itemName, _game.ItemIcon);
 
-        _fuelJson = PowerView.FuelJson(listed, spare);
+        _orderJson = PowerView.FuelJson(listed);
+        _spareJson = PowerView.FuelJson(spare);
         _fuelJsonOrder = order;
         _fuelJsonStock = _stock;
         _fuelJsonItems = _fuelItems;
         _fuelJsonInChinese = isChinese;
-
-        return _fuelJson;
     }
 
     /// <summary>Kept per language, so the fuel tab's names cost a table lookup once per item.</summary>

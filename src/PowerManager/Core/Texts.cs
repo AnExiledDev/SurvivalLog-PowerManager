@@ -51,6 +51,9 @@ public static class Texts
     public static readonly Phrase MarkedNormal = new("{0} is normal priority now.", "{0}现在是普通优先级。");
     public static readonly Counted Shedding = new(new("Battery low: switching off {0} low-priority device.", "电量低：正在关闭 {0} 个低优先级设备。"), new("Battery low: switching off {0} low-priority devices.", "电量低：正在关闭 {0} 个低优先级设备。"));
     public static readonly Counted Restoring = new(new("Switching {0} low-priority device back on.", "正在重新开启 {0} 个低优先级设备。"), new("Switching {0} low-priority devices back on.", "正在重新开启 {0} 个低优先级设备。"));
+    public static readonly Counted SwitchingOff = new(new("Switching off {0} device.", "正在关闭 {0} 个用电设备。"), new("Switching off {0} devices.", "正在关闭 {0} 个用电设备。"));
+    public static readonly Counted SwitchingOn = new(new("Switching on {0} device.", "正在开启 {0} 个用电设备。"), new("Switching on {0} devices.", "正在开启 {0} 个用电设备。"));
+    public static readonly Phrase NothingToSwitch = new("There is nothing to switch here.", "这里没有需要切换的设备。");
     public static readonly Phrase NoSave = new("Device priorities are kept for each save, and this game has not been saved yet. Save the game first.", "设备优先级按存档保存，而这局游戏还没有保存过。请先保存游戏。");
     public static readonly Phrase Unreadable = new("The devices file could not be read, so nothing was changed. See " + Log + ".", "无法读取设备文件，因此没有做任何更改。详见 " + Log + "。");
     public static readonly Phrase NotSaved = new("Device priorities could not be saved to the devices file, so they only last until you close the game.", "设备优先级无法保存到设备文件，只在关闭游戏前有效。");
@@ -71,15 +74,13 @@ public static class Texts
     /// <summary>The words page.js draws the panel and the HUD button's tip with, by the key it looks them up by.</summary>
     public static readonly IReadOnlyList<(string Key, Phrase Phrase)> Page = new (string, Phrase)[]
     {
-        ("title", new("POWER", "电力")),
         ("tip", new("Generators, fuel and home power", "发电机、燃料和家中供电")),
         ("tabPower", new("Power", "供电")),
         ("tabFuel", new("Fuel", "燃料")),
         ("tabSettings", new("Settings", "设置")),
         ("battery", new("Battery", "蓄电池")),
-        ("batteryHead", new("Battery {0}%, {1}", "蓄电池 {0}%，{1}")),
+        ("batteryHead", new("Battery {0}%", "蓄电池 {0}%")),
         ("stored", new("{0} of {1} stored", "已储存 {0} / {1}")),
-        ("genCons", new("Making {0}, using {1} every 10 minutes", "每 10 分钟发电 {0}，用电 {1}")),
         ("fcCity", new("City power is on, so the battery is not in use.", "城市供电正常，所以蓄电池没有在用。")),
         ("fcNoBattery", new("No battery built.", "还没有建造蓄电池。")),
         ("fcSteady", new("Holding steady.", "电量保持不变。")),
@@ -146,12 +147,55 @@ public static class Texts
         ("keyClose", new("{0} or Esc to close", "按 {0} 或 Esc 关闭")),
         ("escClose", new("Esc to close", "按 Esc 关闭")),
         ("noGame", new("Load a game first.", "请先载入游戏。")),
+        ("dark", new("Not enough power", "电力不足")),
+        ("darkNote", new("The power comes back once what you store and make is over {0}.", "储存加发电超过 {0} 时恢复供电。")),
+        ("cityOn", new("City power on", "城市供电正常")),
+        ("cityOff", new("Power cut", "停电中")),
+        ("making", new("Making every 10 min", "每 10 分钟发电")),
+        ("using", new("Using every 10 min", "每 10 分钟用电")),
+        ("allGenerators", new("All generators", "所有发电机")),
+        ("fuelStock", new("Fuel in storage", "储物中的燃料")),
+        ("lasts", new("About {0}", "大约 {0}")),
+        ("lastsRunning", new("How long the fuel on your list lasts with the generators running now.", "按现在运行的发电机计算，列表中的燃料能用多久。")),
+        ("lastsAll", new("How long the fuel on your list lasts if you run every generator.", "所有发电机都运行时，列表中的燃料能用多久。")),
+        ("sources", new("Other power sources", "其他电源")),
+        ("batteries", new("Batteries", "蓄电池")),
+        ("bFull", new("Full", "已满")),
+        ("bEmpty", new("Empty", "空")),
+        ("bCharge", new("Charging", "充电中")),
+        ("bInUse", new("Powering the house", "正在给家里供电")),
+        ("bIdle", new("Not in use", "未使用")),
+        ("notUsed", new("Not making power", "没有发电")),
+        ("makesNow", new("Making power", "正在发电")),
+        ("catBonus", new("Cat bonus {0}%", "猫咪加成 {0}%")),
+        ("rNight", new("No sun at night", "夜间没有阳光")),
+        ("rWeather", new("Bad weather", "天气恶劣")),
+        ("rLight", new("No sunlight here", "这里照不到阳光")),
+        ("rRats", new("No rats", "无老鼠")),
+        ("rFood", new("No food", "缺食物")),
+        ("rCity", new("Stopped while city power is on", "城市供电时停止")),
+        ("rFull", new("Battery full", "蓄电已满")),
+        ("rIndoor", new("No wind indoors", "室内没有风")),
+        ("rWind", new("No wind", "没有风")),
+        ("rLightning", new("Waiting for lightning in the rain", "雨天等待雷击")),
+        ("fAll", new("All", "全部")),
+        ("fShed", new("Off to save battery", "为省电已关闭")),
+        ("noPower", new("No power", "未通电")),
+        ("onlyInUse", new("Runs only while in use", "仅在使用时耗电")),
+        ("elsewhere", new("Elsewhere at home", "家中其他地方")),
+        ("usesNow", new("Using {0}", "用电 {0}")),
+        ("allOn", new("All on", "全部开启")),
+        ("allOff", new("All off", "全部关闭")),
+        ("usedNext", new("Used next", "下一个使用")),
+        ("findDevice", new("Find a device or room", "查找设备或房间")),
+        ("findFuel", new("Find an item", "查找物品")),
+        ("noMatch", new("Nothing matches.", "没有匹配项。")),
     };
 
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
     public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slpowerWords", Page);
 
-    public static IReadOnlyList<Counted> Counts { get; } = new[] { StartingAll, StoppingAll, AutoAllOn, AutoAllOff, Refuelled, RefuelledRanOut, AutoRefuelled, Shedding, Restoring };
+    public static IReadOnlyList<Counted> Counts { get; } = new[] { StartingAll, StoppingAll, AutoAllOn, AutoAllOff, Refuelled, RefuelledRanOut, AutoRefuelled, Shedding, Restoring, SwitchingOff, SwitchingOn };
 
     public static IReadOnlyList<Phrase> All { get; } = Collect();
 
@@ -161,7 +205,7 @@ public static class Texts
         {
             Started, Stopped, StoppedAutoOff, NoFuel, Locked, GeneratorGone, AutoOn, AutoOff, NothingToStart, NothingToStop, NoGenerators,
             AlreadyFull, AllFull, NoFuelInStorage, AutoNoFuel, FuelListSaved,
-            SwitchedOn, SwitchedOff, NotSwitched, DeviceGone, Managed, MarkedLow, MarkedNormal, NoSave, Unreadable, NotSaved,
+            SwitchedOn, SwitchedOff, NotSwitched, DeviceGone, Managed, MarkedLow, MarkedNormal, NothingToSwitch, NoSave, Unreadable, NotSaved,
             NoGame, Source, Failed, Saved, SavedAtRestart, UpdateOldMods,
         };
 

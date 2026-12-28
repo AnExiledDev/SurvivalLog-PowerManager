@@ -25,6 +25,9 @@ public interface IPowerGame
     /// <summary>Null with no game loaded or when the game cannot be read.</summary>
     PowerScene? Read();
 
+    /// <summary>What the open window shows about the scene beyond what the work needs. Never null; empty when it cannot be read.</summary>
+    PowerDetails Details(PowerScene scene);
+
     /// <summary>Every stack of a burnable item in home storage.</summary>
     IReadOnlyList<FuelStack> Fuel();
 

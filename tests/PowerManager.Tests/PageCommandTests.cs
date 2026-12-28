@@ -40,10 +40,22 @@ public class PageCommandTests
     [InlineData("fueladd|-3")]
     [InlineData("set|autominutes|lots")]
     [InlineData("set|colour|1")]
+    [InlineData("devices||1")]
+    [InlineData("devices|7,x|1")]
+    [InlineData("devices|7|2")]
     [InlineData("explode")]
     public void A_malformed_command_is_unknown(string verb)
     {
         Assert.IsType<PageCommand.Unknown>(Parse(verb));
+    }
+
+    [Fact]
+    public void A_rooms_switch_carries_every_device_and_the_side()
+    {
+        var command = Assert.IsType<PageCommand.Devices>(Parse("devices|7,9007199254740993|0"));
+
+        Assert.Equal(new[] { 7, 9007199254740993 }, command.Ids);
+        Assert.False(command.IsOn);
     }
 
     [Fact]

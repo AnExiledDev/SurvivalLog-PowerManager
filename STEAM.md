@@ -11,10 +11,10 @@ Description (Steam BBCode):
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.48.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.51.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
-[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Running your home's power means walking to each generator to start it, stop it and feed it fuel, and guessing how long the battery will last. Power Manager puts it all in one panel. Open it with the lightning bolt in the tool column on the left of the screen.
@@ -23,11 +23,12 @@ Running your home's power means walking to each generator to start it, stop it a
 [list]
 [*][b]Battery forecast:[/b] How much the battery holds, what your home makes and uses, and how long until it is empty or full.[/*]
 [*][b]Generators:[/b] Start, stop and refuel each one, or all of them at once.[/*]
+[*][b]Devices by room:[/b] Switch any device on or off, or a whole room at once.[/*]
 [*][b]Refuel from home storage:[/b] Fuel comes out of your home storage in your own fuel order. No walking.[/*]
 [*][b]Auto-refuel:[/b] Tops up a running generator when it has less than 60 in-game minutes of fuel left. Off by default.[/*]
 [*][b]Load shedding:[/b] Low priority devices switch off during a power cut when the battery falls below 20%, and back on once it recovers.[/*]
 [*][b]Power and solar settings:[/b] Battery size, device power use, when the city power is cut, Blackout panic and solar output.[/*]
-[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -44,10 +45,10 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\power-manager.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/zh/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.48.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.51.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
-[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 管理家里的电力，意味着要走到每台发电机跟前启动、关闭、添加燃料，还要猜蓄电池能撑多久。Power Manager 把这些都放进一个面板。点击屏幕左侧工具栏中的闪电按钮即可打开。
@@ -56,11 +57,12 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\power-manager.log.
 [list]
 [*][b]电量预测：[/b]蓄电池储存了多少电，家里发电和用电各多少，以及还要多久耗尽或充满。[/*]
 [*][b]发电机：[/b]可以单独启动、关闭、加燃料，也可以全部一起操作。[/*]
+[*][b]按房间列出用电设备：[/b]可以单独开关每个设备，也可以一次开关整个房间。[/*]
 [*][b]从家中储物加燃料：[/b]燃料按你的燃料顺序从家里的储物中取用，不用走过去。[/*]
 [*][b]自动加燃料：[/b]运行中的发电机剩余燃料少于 60 游戏分钟时会自动加满。默认关闭。[/*]
 [*][b]负载削减：[/b]停电期间电量低于 20% 时，低优先级设备会关闭，电量回升后重新开启。[/*]
 [*][b]电力和太阳能设置：[/b]蓄电池容量、设备耗电、市电何时切断、「停电恐慌」和太阳能板发电量。[/*]
-[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

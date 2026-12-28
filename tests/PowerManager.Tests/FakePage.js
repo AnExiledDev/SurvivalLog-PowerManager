@@ -1,6 +1,6 @@
-// Just enough of Root.html and the game's HUD page for page.js to run in Jint: the root document with its page
-// iframes, the vuplex bridge, clicks that bubble, and the rule the game's click-through uses to decide what on a page
-// is clickable. Test code only; nothing here ships.
+// Just enough of Root.html and the game's HUD page (UI/CoreUI/CoreUI1.html) for page.js and Exiled's Toolkit's page
+// API (api.js) to run in Jint: the root document with its page iframes, the vuplex bridge, and clicks and other events
+// that bubble. Test code only; nothing here ships.
 var window = this;
 
 var location = { protocol: 'https:' };
@@ -36,7 +36,8 @@ var FakeElement = class {
   constructor(tagName) {
     var element = this;
 
-    this.tagName = tagName;
+    // Browsers report HTML tag names in capitals, and page.js checks them that way.
+    this.tagName = tagName.charAt(0) === '#' ? tagName : tagName.toUpperCase();
     this.id = '';
     this.parentElement = null;
     this.children = [];
@@ -45,6 +46,9 @@ var FakeElement = class {
     this.classes = [];
     this.listeners = {};
     this.style = {};
+    this.value = '';
+    this.disabled = false;
+    this.scrollTop = 0;
     this.classList = {
       contains: function (name) { return element.classes.indexOf(name) >= 0; },
       add: function (name) { if (element.classes.indexOf(name) < 0) element.classes.push(name); }
@@ -53,7 +57,19 @@ var FakeElement = class {
 
   get parentNode() { return this.parentElement; }
 
-  // As in a browser: in its document, through its parents up to that document's head or body.
+  get firstChild() { return this.children.length ? this.children[0] : null; }
+
+  get lastChild() { return this.children.length ? this.children[this.children.length - 1] : null; }
+
+  get nextSibling() {
+    var siblings = this.parentElement ? this.parentElement.children : [];
+
+    return siblings[siblings.indexOf(this) + 1] || null;
+  }
+
+  get ownerDocument() { return document; }
+
+  // In the page while some ancestor is a document's head or body.
   get isConnected() {
     for (var element = this; element; element = element.parentElement) {
       if (element.isRoot) return true;
@@ -62,7 +78,15 @@ var FakeElement = class {
     return false;
   }
 
-  get firstChild() { return this.children.length ? this.children[0] : null; }
+  get nextElementSibling() {
+    var siblings = this.parentElement ? this.parentElement.children : [];
+
+    for (var i = siblings.indexOf(this) + 1; i > 0 && i < siblings.length; i++) {
+      if (siblings[i].tagName !== '#text') return siblings[i];
+    }
+
+    return null;
+  }
 
   get className() { return this.classes.join(' '); }
 
@@ -83,6 +107,8 @@ var FakeElement = class {
   getAttribute(name) { return this.hasAttribute(name) ? this.attrs[name] : null; }
 
   setAttribute(name, value) { this.attrs[name] = String(value); }
+
+  removeAttribute(name) { delete this.attrs[name]; }
 
   addEventListener(type, listener) {
     (this.listeners[type] = this.listeners[type] || []).push(listener);
@@ -169,8 +195,8 @@ var FakeElement = class {
   }
 };
 
-// How many times anything searched a page (querySelector, querySelectorAll, getElementById), the helpers below
-// included, so a test reads it just before and after the call it is about.
+// Every querySelector, querySelectorAll and getElementById the script runs, so a test can see that a poll where nothing
+// changed searched nothing.
 var searches = 0;
 
 // Compound selectors of a tag, classes, ids and attributes ("iframe", ".pm-hud-btn", "[data-act]"); the script uses
@@ -192,7 +218,7 @@ function matchesStep(element, step) {
     case '[':
       return element.hasAttribute(step.slice(1, -1));
     default:
-      return element.tagName === step;
+      return element.tagName === step.toUpperCase();
   }
 }
 
@@ -253,9 +279,9 @@ var FakeDocument = class {
   // Not counted as a search: in a browser this is a live list the document keeps up to date, which is what the
   // Toolkit's page check reads each time.
   getElementsByTagName(tagName) {
-    var wanted = tagName.toLowerCase();
+    var wanted = tagName.toUpperCase();
 
-    return descendantsOf([this.head, this.body]).filter(function (element) { return element.tagName.toLowerCase() === wanted; });
+    return descendantsOf([this.head, this.body]).filter(function (element) { return element.tagName === wanted; });
   }
 };
 
@@ -289,19 +315,56 @@ function hudButton() {
   return frame.contentDocument.querySelector('.pm-hud-btn');
 }
 
-function panelButton(action) {
-  return document.querySelectorAll('[data-act]').filter(function (node) { return node.getAttribute('data-act') === action; })[0];
+function panel() {
+  return document.getElementById('pm-root');
 }
 
-// The first panel element that does this action with these arguments.
-function panelButtonWith(action, args) {
-  return document.querySelectorAll('[data-act]').filter(function (node) { return node.getAttribute('data-act') === action && node.getAttribute('data-args') === args; })[0];
+// Whether the player can see the element: nothing it sits in is hidden.
+function isShown(element) {
+  for (var node = element; node; node = node.parentElement) {
+    if (node.style.display === 'none') return false;
+  }
+
+  return true;
 }
 
-// Everything a node and the nodes inside it show, as one string, so two drawings can be compared whole.
-function drawingOf(node) {
-  return node.tagName + '#' + node.id + '.' + node.className + JSON.stringify(node.attrs) + JSON.stringify(node.style) + (node.src || '') + (node.disabled ? '!' : '') +
-    '[' + node.text + '](' + node.children.map(drawingOf).join(',') + ')';
+// The text of the element that the player can see.
+function shownText(element) {
+  if (element.style.display === 'none') return '';
+
+  return element.text + element.children.map(shownText).join('');
+}
+
+// The first button the player can see in the window for an action, or for an action and its arguments.
+function panelButton(action, args) {
+  return panelButtons(action).filter(function (node) { return args === undefined || node.getAttribute('data-args') === args; })[0];
+}
+
+function panelButtons(action) {
+  return document.querySelectorAll('[data-act]').filter(function (node) { return node.getAttribute('data-act') === action && isShown(node); });
+}
+
+function field(name) {
+  return document.querySelectorAll('input').filter(function (node) { return node.getAttribute('data-field') === name; })[0];
+}
+
+// An event of any type, bubbling from the target as focusin, focusout and input do in a browser.
+function fire(target, type, extra) {
+  var isStopped = false;
+  var event = { type: type, target: target, stopPropagation: function () { isStopped = true; } };
+
+  Object.keys(extra || {}).forEach(function (key) { event[key] = extra[key]; });
+
+  for (var node = target; node && !isStopped; node = node.parentElement) {
+    (node.listeners[type] || []).slice().forEach(function (listener) { listener(event); });
+  }
+}
+
+// Typing into a text box: it takes focus, its value changes, and the page hears the input.
+function type(input, text) {
+  fire(input, 'focusin');
+  input.value = text;
+  fire(input, 'input');
 }
 
 // A click as the game's click-through delivers one: dispatched on whatever is under the pointer, greyed buttons
@@ -313,6 +376,12 @@ function click(target) {
   for (var node = target; node && !isStopped; node = node.parentElement) {
     (node.listeners.click || []).slice().forEach(function (listener) { listener(event); });
   }
+}
+
+// Everything a node and the nodes inside it show, as one string, so two drawings can be compared whole.
+function drawingOf(node) {
+  return node.tagName + '#' + node.id + '.' + node.className + JSON.stringify(node.attrs) + JSON.stringify(node.style) + (node.src || '') + (node.disabled ? '!' : '') +
+    '[' + node.text + '](' + node.children.map(drawingOf).join(',') + ')';
 }
 
 // The game's click-through tells the game only where these are, skipping disabled ones (webui-core.js:126, 140-145); a

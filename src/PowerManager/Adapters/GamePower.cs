@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using GameCore.HotUpdate.StrangerTrade;
 using ExiledToolkit.Game;
 using ExiledToolkit.Upgrades;
+using ExiledToolkit.Web;
 using PowerManagerMod.Core;
 
 namespace PowerManagerMod.Adapters;
@@ -23,6 +25,10 @@ internal sealed class GamePower : IPowerGame
     private const int ConsumerType = 1;
     private const int GeneratorType = 3;
 
+    /// <summary>The game's power panel's words for a device that is on without power, and for one that only runs while it is used.</summary>
+    private const string CutStatus = "cut";
+    private const string IdleStatus = "idle";
+
     /// <summary>The item category the game's task-item test looks at; an item of any other category is never a task item.</summary>
     private const int TaskCategory = 22;
 
@@ -30,6 +36,11 @@ internal sealed class GamePower : IPowerGame
     private readonly bool _isDefenseManagerLoaded;
     private readonly HashSet<string> _reportedFailures = new();
     private readonly List<FuelRow> _fuelRows = new();
+    private readonly Dictionary<long, Place> _places = new();
+    private readonly Dictionary<int, string> _roomNames = new();
+    private readonly Dictionary<int, string> _itemIcons = new();
+    private Task<(IconIndex Icons, string Note)>? _iconScan;
+    private bool _areIconsNoted;
 
     /// <summary>The table <see cref="_fuelRows"/> was read from, held so its address is not reused by another.</summary>
     private Il2CppSystem.Collections.Generic.Dictionary<int, Config_Item>? _fuelTable;
@@ -64,6 +75,115 @@ internal sealed class GamePower : IPowerGame
             ReportOnce("power read", ex);
 
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Starts looking through the game's icon files on a worker thread, so it is done long before a save is loaded, and
+    /// logs what it found. Called every frame; it costs nothing after that.
+    /// </summary>
+    public void WarmUpIcons()
+    {
+        if (_areIconsNoted) return;
+
+        try
+        {
+            _iconScan ??= WebIcons.StartScan();
+
+            if (!_iconScan.IsCompleted) return;
+
+            _areIconsNoted = true;
+            _log(_iconScan.Result.Note);
+        }
+        catch (Exception ex)
+        {
+            _areIconsNoted = true;
+            ReportOnce("icon scan", ex);
+        }
+    }
+
+    /// <summary>The next read of the details looks up again where everything stands and what the rooms are called.</summary>
+    public void ForgetPlaces()
+    {
+        _places.Clear();
+        _roomNames.Clear();
+    }
+
+    /// <summary>
+    /// What the game's power panel shows, from the call that panel makes, so another mod's change to that panel (Wind
+    /// Power's turbines) is in here too.
+    /// </summary>
+    public PowerDetails Details(PowerScene scene)
+    {
+        try
+        {
+            var game = LoadedGame();
+
+            if (game == null || game.Value.World._PowerManager is not { } power) return PowerDetails.None;
+
+            var (_, config, agents) = game.Value;
+            var lists = Facilities.Parse(power.CollectFacilitiesJson(0, out _));
+            var generatorIds = new HashSet<long>();
+            var making = new Dictionary<long, int>();
+
+            foreach (var generator in scene.Generators) generatorIds.Add(generator.Id);
+
+            foreach (var entry in lists.Sources)
+            {
+                if (generatorIds.Contains(entry.Id)) making[entry.Id] = entry.Power;
+            }
+
+            var sources = Facilities.Group(lists, generatorIds.Contains, id => PlaceOf(id, config, agents));
+            var generators = new Dictionary<long, GeneratorFacts>();
+
+            foreach (var id in generatorIds)
+            {
+                PlaceOf(id, config, agents);
+                generators[id] = FactsOf(id, making.TryGetValue(id, out var power10) ? power10 : 0, config, agents);
+            }
+
+            foreach (var device in scene.Devices) PlaceOf(device.Id, config, agents);
+
+            var withoutPower = new HashSet<long>();
+            var onlyInUse = new HashSet<long>();
+
+            foreach (var entry in lists.Devices)
+            {
+                if (entry.Status == CutStatus) withoutPower.Add(entry.Id);
+                if (entry.Status == IdleStatus) onlyInUse.Add(entry.Id);
+            }
+
+            return new PowerDetails(power._IsAllPowered_k__BackingField, _places, sources, generators, withoutPower, onlyInUse);
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("power details read", ex);
+
+            return PowerDetails.None;
+        }
+    }
+
+    public string ItemIcon(int configId)
+    {
+        if (_itemIcons.TryGetValue(configId, out var icon)) return icon;
+
+        try
+        {
+            var rows = GameSingleton.Existing<ConfigManager>()?._Config_Item_Dict;
+
+            if (rows == null || !rows.TryGetValue(configId, out var row) || row == null) return "";
+
+            icon = WebIcons.Icons.Resolve(GameNames.NonEmpty(row.WebIcon) ?? GameNames.NonEmpty(row.Icon)) ?? "";
+
+            if (WebIcons.IsReady) _itemIcons[configId] = icon;
+
+            return icon;
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("item icon", ex);
+
+            return "";
         }
     }
 
@@ -333,6 +453,49 @@ internal sealed class GamePower : IPowerGame
         var isManaged = _isDefenseManagerLoaded && row._SlotType_k__BackingField == DefenseSlot;
 
         devices.Add(new Device(id, key, NameOf(config, row, configId), power.IsConsumerOn(id, row._PowerMode_k__BackingField), PowerManager.GetEffectivePowerCost(row, id), isManaged));
+    }
+
+    private Place PlaceOf(long id, ConfigManager config, AgentManager agents)
+    {
+        if (_places.TryGetValue(id, out var place)) return place;
+
+        place = Place.Unknown;
+
+        try
+        {
+            if (agents.GetAgent(id)?.TryCast<Furniture>() is { } furniture && config._Config_Furniture_Dict is { } rows && rows.TryGetValue(furniture._AgentConfigId_k__BackingField, out var row) && row != null)
+            {
+                place = new Place(WebIcons.Icons.Resolve(GameNames.NonEmpty(row.ICON)) ?? "", RoomOf(furniture));
+            }
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("furniture place read", ex);
+        }
+
+        // Until the icons are in, the place is looked up again at the next read.
+        if (WebIcons.IsReady) _places[id] = place;
+
+        return place;
+    }
+
+    private string RoomOf(Furniture furniture)
+    {
+        var area = EnvAreaHelper.GetFurnitureAreaId(furniture);
+
+        if (_roomNames.TryGetValue(area, out var name)) return name;
+
+        return _roomNames[area] = GameNames.NonEmpty(EnvAreaHelper.GetAreaDisplayName(area)) ?? "";
+    }
+
+    private static GeneratorFacts FactsOf(long id, int making, ConfigManager config, AgentManager agents)
+    {
+        var furniture = agents.GetAgent(id)?.TryCast<Furniture>();
+        var fuel = furniture == null ? null : AgentTools.GetAgentComponent<GeneratorFuelComponent>(furniture);
+        var rows = config._Config_Furniture_Dict;
+        var rated = furniture != null && rows != null && rows.TryGetValue(furniture._AgentConfigId_k__BackingField, out var row) && row != null ? ElectricalRow(config, row)?.BasePower ?? 0f : 0f;
+
+        return new GeneratorFacts(making, (int)Math.Round(rated), fuel?.GetEffectiveFuelRate() ?? 0f);
     }
 
     private static Config_FurnitureElectrical? ElectricalRow(ConfigManager config, Config_Furniture row)

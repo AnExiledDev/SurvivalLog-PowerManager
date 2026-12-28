@@ -29,6 +29,7 @@ internal sealed class PowerPage
         _page = new WebPage(typeof(PowerPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = Texts.Words.Script,
+            ToolkitScripts = new[] { WebPage.Text, WebPage.Look },
             CheckOffset = CheckOffset,
         };
     }
@@ -42,7 +43,8 @@ internal sealed class PowerPage
 
     public bool Open(string viewJson) => _page.Call($"open({viewJson})");
 
-    public bool Show(string viewJson) => _page.Call($"setData({viewJson})");
+    /// <summary>The parts of the view that changed.</summary>
+    public bool Show(string changesJson) => _page.Call($"setData({changesJson})");
 
     public void Close() => _page.Call("close()");
 

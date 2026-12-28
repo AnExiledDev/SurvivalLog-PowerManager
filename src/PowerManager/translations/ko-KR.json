@@ -258,10 +258,10 @@
       "zh": "请将 {0} 更新到 0.7.0 或更高版本。在此之前，Power Manager 不会应用从 {0} 移过来的电力设置。",
       "text": "{0}을(를) 0.7.0 이상으로 업데이트하세요. 그 전까지 Power Manager는 {0}에서 이곳으로 옮겨 온 전력 설정을 적용하지 않습니다."
     },
-    "PowerManager.Texts.Page.title": {
-      "en": "POWER",
-      "zh": "电力",
-      "text": "전력"
+    "PowerManager.Texts.NothingToSwitch": {
+      "en": "There is nothing to switch here.",
+      "zh": "这里没有需要切换的设备。",
+      "text": "여기에는 켜거나 끌 기기가 없습니다."
     },
     "PowerManager.Texts.Page.tip": {
       "en": "Generators, fuel and home power",
@@ -289,19 +289,14 @@
       "text": "배터리"
     },
     "PowerManager.Texts.Page.batteryHead": {
-      "en": "Battery {0}%, {1}",
-      "zh": "蓄电池 {0}%，{1}",
-      "text": "배터리 {0}%, {1}"
+      "en": "Battery {0}%",
+      "zh": "蓄电池 {0}%",
+      "text": "배터리 {0}%"
     },
     "PowerManager.Texts.Page.stored": {
       "en": "{0} of {1} stored",
       "zh": "已储存 {0} / {1}",
       "text": "{1} 중 {0} 저장됨"
-    },
-    "PowerManager.Texts.Page.genCons": {
-      "en": "Making {0}, using {1} every 10 minutes",
-      "zh": "每 10 分钟发电 {0}，用电 {1}",
-      "text": "10분마다 {0} 생산, {1} 사용"
     },
     "PowerManager.Texts.Page.fcCity": {
       "en": "City power is on, so the battery is not in use.",
@@ -617,6 +612,247 @@
       "en": "Esc to close",
       "zh": "按 Esc 关闭",
       "text": "Esc로 닫기"
+    },
+    "PowerManager.Texts.Page.dark": {
+      "en": "Not enough power",
+      "zh": "电力不足",
+      "text": "전력 부족"
+    },
+    "PowerManager.Texts.Page.darkNote": {
+      "en": "The power comes back once what you store and make is over {0}.",
+      "zh": "储存加发电超过 {0} 时恢复供电。",
+      "text": "저장량과 발전량의 합이 {0}을(를) 넘으면 전기가 다시 들어옵니다."
+    },
+    "PowerManager.Texts.Page.cityOn": {
+      "en": "City power on",
+      "zh": "城市供电正常",
+      "text": "도시 전력 켜짐"
+    },
+    "PowerManager.Texts.Page.cityOff": {
+      "en": "Power cut",
+      "zh": "停电中",
+      "text": "정전"
+    },
+    "PowerManager.Texts.Page.making": {
+      "en": "Making every 10 min",
+      "zh": "每 10 分钟发电",
+      "text": "10분당 발전"
+    },
+    "PowerManager.Texts.Page.using": {
+      "en": "Using every 10 min",
+      "zh": "每 10 分钟用电",
+      "text": "10분당 사용"
+    },
+    "PowerManager.Texts.Page.allGenerators": {
+      "en": "All generators",
+      "zh": "所有发电机",
+      "text": "모든 발전기"
+    },
+    "PowerManager.Texts.Page.fuelStock": {
+      "en": "Fuel in storage",
+      "zh": "储物中的燃料",
+      "text": "보관함의 연료"
+    },
+    "PowerManager.Texts.Page.lasts": {
+      "en": "About {0}",
+      "zh": "大约 {0}",
+      "text": "약 {0}"
+    },
+    "PowerManager.Texts.Page.lastsRunning": {
+      "en": "How long the fuel on your list lasts with the generators running now.",
+      "zh": "按现在运行的发电机计算，列表中的燃料能用多久。",
+      "text": "지금 돌아가는 발전기로 목록의 연료를 쓸 수 있는 시간입니다."
+    },
+    "PowerManager.Texts.Page.lastsAll": {
+      "en": "How long the fuel on your list lasts if you run every generator.",
+      "zh": "所有发电机都运行时，列表中的燃料能用多久。",
+      "text": "모든 발전기를 돌릴 때 목록의 연료를 쓸 수 있는 시간입니다."
+    },
+    "PowerManager.Texts.Page.sources": {
+      "en": "Other power sources",
+      "zh": "其他电源",
+      "text": "다른 전력원"
+    },
+    "PowerManager.Texts.Page.batteries": {
+      "en": "Batteries",
+      "zh": "蓄电池",
+      "text": "배터리"
+    },
+    "PowerManager.Texts.Page.bFull": {
+      "en": "Full",
+      "zh": "已满",
+      "text": "가득 참"
+    },
+    "PowerManager.Texts.Page.bEmpty": {
+      "en": "Empty",
+      "zh": "空",
+      "text": "비어 있음"
+    },
+    "PowerManager.Texts.Page.bCharge": {
+      "en": "Charging",
+      "zh": "充电中",
+      "text": "충전 중"
+    },
+    "PowerManager.Texts.Page.bInUse": {
+      "en": "Powering the house",
+      "zh": "正在给家里供电",
+      "text": "집에 전력 공급 중"
+    },
+    "PowerManager.Texts.Page.bIdle": {
+      "en": "Not in use",
+      "zh": "未使用",
+      "text": "사용 안 함"
+    },
+    "PowerManager.Texts.Page.notUsed": {
+      "en": "Not making power",
+      "zh": "没有发电",
+      "text": "발전하지 않음"
+    },
+    "PowerManager.Texts.Page.makesNow": {
+      "en": "Making power",
+      "zh": "正在发电",
+      "text": "발전 중"
+    },
+    "PowerManager.Texts.Page.catBonus": {
+      "en": "Cat bonus {0}%",
+      "zh": "猫咪加成 {0}%",
+      "text": "고양이 보너스 {0}%"
+    },
+    "PowerManager.Texts.Page.rNight": {
+      "en": "No sun at night",
+      "zh": "夜间没有阳光",
+      "text": "밤에는 햇빛 없음"
+    },
+    "PowerManager.Texts.Page.rWeather": {
+      "en": "Bad weather",
+      "zh": "天气恶劣",
+      "text": "나쁜 날씨"
+    },
+    "PowerManager.Texts.Page.rLight": {
+      "en": "No sunlight here",
+      "zh": "这里照不到阳光",
+      "text": "이곳은 햇빛이 들지 않음"
+    },
+    "PowerManager.Texts.Page.rRats": {
+      "en": "No rats",
+      "zh": "无老鼠",
+      "text": "쥐 없음"
+    },
+    "PowerManager.Texts.Page.rFood": {
+      "en": "No food",
+      "zh": "缺食物",
+      "text": "먹이 없음"
+    },
+    "PowerManager.Texts.Page.rCity": {
+      "en": "Stopped while city power is on",
+      "zh": "城市供电时停止",
+      "text": "도시 전력이 켜져 있어 멈춤"
+    },
+    "PowerManager.Texts.Page.rFull": {
+      "en": "Battery full",
+      "zh": "蓄电已满",
+      "text": "배터리 가득 참"
+    },
+    "PowerManager.Texts.Page.rIndoor": {
+      "en": "No wind indoors",
+      "zh": "室内没有风",
+      "text": "실내에는 바람 없음"
+    },
+    "PowerManager.Texts.Page.rWind": {
+      "en": "No wind",
+      "zh": "没有风",
+      "text": "바람 없음"
+    },
+    "PowerManager.Texts.Page.rLightning": {
+      "en": "Waiting for lightning in the rain",
+      "zh": "雨天等待雷击",
+      "text": "비 오는 날 번개를 기다리는 중"
+    },
+    "PowerManager.Texts.Page.fAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "전체"
+    },
+    "PowerManager.Texts.Page.fShed": {
+      "en": "Off to save battery",
+      "zh": "为省电已关闭",
+      "text": "배터리 절약으로 꺼짐"
+    },
+    "PowerManager.Texts.Page.noPower": {
+      "en": "No power",
+      "zh": "未通电",
+      "text": "전력 없음"
+    },
+    "PowerManager.Texts.Page.onlyInUse": {
+      "en": "Runs only while in use",
+      "zh": "仅在使用时耗电",
+      "text": "사용할 때만 작동"
+    },
+    "PowerManager.Texts.Page.elsewhere": {
+      "en": "Elsewhere at home",
+      "zh": "家中其他地方",
+      "text": "집 안 다른 곳"
+    },
+    "PowerManager.Texts.Page.usesNow": {
+      "en": "Using {0}",
+      "zh": "用电 {0}",
+      "text": "사용량 {0}"
+    },
+    "PowerManager.Texts.Page.allOn": {
+      "en": "All on",
+      "zh": "全部开启",
+      "text": "모두 켜기"
+    },
+    "PowerManager.Texts.Page.allOff": {
+      "en": "All off",
+      "zh": "全部关闭",
+      "text": "모두 끄기"
+    },
+    "PowerManager.Texts.Page.usedNext": {
+      "en": "Used next",
+      "zh": "下一个使用",
+      "text": "다음에 사용"
+    },
+    "PowerManager.Texts.Page.findDevice": {
+      "en": "Find a device or room",
+      "zh": "查找设备或房间",
+      "text": "기기나 방 찾기"
+    },
+    "PowerManager.Texts.Page.findFuel": {
+      "en": "Find an item",
+      "zh": "查找物品",
+      "text": "아이템 찾기"
+    },
+    "PowerManager.Texts.Page.noMatch": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "text": "일치하는 항목이 없습니다."
+    },
+    "PowerManager.Texts.SwitchingOff.One": {
+      "en": "Switching off {0} device.",
+      "zh": "正在关闭 {0} 个用电设备。",
+      "text": "기기 {0}개를 끕니다."
+    },
+    "PowerManager.Texts.SwitchingOff.Many": {
+      "en": "Switching off {0} devices.",
+      "zh": "正在关闭 {0} 个用电设备。",
+      "text": "기기 {0}개를 끕니다.",
+      "counts": {
+        "other": "기기 {0}개를 끕니다."
+      }
+    },
+    "PowerManager.Texts.SwitchingOn.One": {
+      "en": "Switching on {0} device.",
+      "zh": "正在开启 {0} 个用电设备。",
+      "text": "기기 {0}개를 켭니다."
+    },
+    "PowerManager.Texts.SwitchingOn.Many": {
+      "en": "Switching on {0} devices.",
+      "zh": "正在开启 {0} 个用电设备。",
+      "text": "기기 {0}개를 켭니다.",
+      "counts": {
+        "other": "기기 {0}개를 켭니다."
+      }
     },
     "PowerManager.about.Name": {
       "en": "Power Manager",

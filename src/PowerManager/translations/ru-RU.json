@@ -276,10 +276,10 @@
       "zh": "请将 {0} 更新到 0.7.0 或更高版本。在此之前，Power Manager 不会应用从 {0} 移过来的电力设置。",
       "text": "Обновите {0} до версии 0.7.0 или новее. До этого Power Manager не применяет настройки энергии, которые перешли сюда из {0}."
     },
-    "PowerManager.Texts.Page.title": {
-      "en": "POWER",
-      "zh": "电力",
-      "text": "ЭНЕРГИЯ"
+    "PowerManager.Texts.NothingToSwitch": {
+      "en": "There is nothing to switch here.",
+      "zh": "这里没有需要切换的设备。",
+      "text": "Здесь нечего переключать."
     },
     "PowerManager.Texts.Page.tip": {
       "en": "Generators, fuel and home power",
@@ -307,19 +307,14 @@
       "text": "Аккумулятор"
     },
     "PowerManager.Texts.Page.batteryHead": {
-      "en": "Battery {0}%, {1}",
-      "zh": "蓄电池 {0}%，{1}",
-      "text": "Аккумулятор {0}%, {1}"
+      "en": "Battery {0}%",
+      "zh": "蓄电池 {0}%",
+      "text": "Аккумулятор {0}%"
     },
     "PowerManager.Texts.Page.stored": {
       "en": "{0} of {1} stored",
       "zh": "已储存 {0} / {1}",
       "text": "Запас: {0} из {1}"
-    },
-    "PowerManager.Texts.Page.genCons": {
-      "en": "Making {0}, using {1} every 10 minutes",
-      "zh": "每 10 分钟发电 {0}，用电 {1}",
-      "text": "За 10 минут: выработка {0}, расход {1}"
     },
     "PowerManager.Texts.Page.fcCity": {
       "en": "City power is on, so the battery is not in use.",
@@ -635,6 +630,253 @@
       "en": "Esc to close",
       "zh": "按 Esc 关闭",
       "text": "Esc: закрыть"
+    },
+    "PowerManager.Texts.Page.dark": {
+      "en": "Not enough power",
+      "zh": "电力不足",
+      "text": "Не хватает энергии"
+    },
+    "PowerManager.Texts.Page.darkNote": {
+      "en": "The power comes back once what you store and make is over {0}.",
+      "zh": "储存加发电超过 {0} 时恢复供电。",
+      "text": "Энергия вернётся, когда запас вместе с выработкой превысит {0}."
+    },
+    "PowerManager.Texts.Page.cityOn": {
+      "en": "City power on",
+      "zh": "城市供电正常",
+      "text": "Городская сеть работает"
+    },
+    "PowerManager.Texts.Page.cityOff": {
+      "en": "Power cut",
+      "zh": "停电中",
+      "text": "Отключение света"
+    },
+    "PowerManager.Texts.Page.making": {
+      "en": "Making every 10 min",
+      "zh": "每 10 分钟发电",
+      "text": "Выработка за 10 мин"
+    },
+    "PowerManager.Texts.Page.using": {
+      "en": "Using every 10 min",
+      "zh": "每 10 分钟用电",
+      "text": "Расход за 10 мин"
+    },
+    "PowerManager.Texts.Page.allGenerators": {
+      "en": "All generators",
+      "zh": "所有发电机",
+      "text": "Все генераторы"
+    },
+    "PowerManager.Texts.Page.fuelStock": {
+      "en": "Fuel in storage",
+      "zh": "储物中的燃料",
+      "text": "Топливо в хранилищах"
+    },
+    "PowerManager.Texts.Page.lasts": {
+      "en": "About {0}",
+      "zh": "大约 {0}",
+      "text": "Примерно {0}"
+    },
+    "PowerManager.Texts.Page.lastsRunning": {
+      "en": "How long the fuel on your list lasts with the generators running now.",
+      "zh": "按现在运行的发电机计算，列表中的燃料能用多久。",
+      "text": "На столько хватит топлива из списка при работающих сейчас генераторах."
+    },
+    "PowerManager.Texts.Page.lastsAll": {
+      "en": "How long the fuel on your list lasts if you run every generator.",
+      "zh": "所有发电机都运行时，列表中的燃料能用多久。",
+      "text": "На столько хватит топлива из списка, если запустить все генераторы."
+    },
+    "PowerManager.Texts.Page.sources": {
+      "en": "Other power sources",
+      "zh": "其他电源",
+      "text": "Другие источники"
+    },
+    "PowerManager.Texts.Page.batteries": {
+      "en": "Batteries",
+      "zh": "蓄电池",
+      "text": "Аккумуляторы"
+    },
+    "PowerManager.Texts.Page.bFull": {
+      "en": "Full",
+      "zh": "已满",
+      "text": "Полно"
+    },
+    "PowerManager.Texts.Page.bEmpty": {
+      "en": "Empty",
+      "zh": "空",
+      "text": "Пусто"
+    },
+    "PowerManager.Texts.Page.bCharge": {
+      "en": "Charging",
+      "zh": "充电中",
+      "text": "Заряжается"
+    },
+    "PowerManager.Texts.Page.bInUse": {
+      "en": "Powering the house",
+      "zh": "正在给家里供电",
+      "text": "Питает дом"
+    },
+    "PowerManager.Texts.Page.bIdle": {
+      "en": "Not in use",
+      "zh": "未使用",
+      "text": "Не используется"
+    },
+    "PowerManager.Texts.Page.notUsed": {
+      "en": "Not making power",
+      "zh": "没有发电",
+      "text": "Не вырабатывает энергию"
+    },
+    "PowerManager.Texts.Page.makesNow": {
+      "en": "Making power",
+      "zh": "正在发电",
+      "text": "Вырабатывает энергию"
+    },
+    "PowerManager.Texts.Page.catBonus": {
+      "en": "Cat bonus {0}%",
+      "zh": "猫咪加成 {0}%",
+      "text": "Бонус кота {0}%"
+    },
+    "PowerManager.Texts.Page.rNight": {
+      "en": "No sun at night",
+      "zh": "夜间没有阳光",
+      "text": "Ночью нет солнца"
+    },
+    "PowerManager.Texts.Page.rWeather": {
+      "en": "Bad weather",
+      "zh": "天气恶劣",
+      "text": "Плохая погода"
+    },
+    "PowerManager.Texts.Page.rLight": {
+      "en": "No sunlight here",
+      "zh": "这里照不到阳光",
+      "text": "Сюда не попадает солнце"
+    },
+    "PowerManager.Texts.Page.rRats": {
+      "en": "No rats",
+      "zh": "无老鼠",
+      "text": "Нет крыс"
+    },
+    "PowerManager.Texts.Page.rFood": {
+      "en": "No food",
+      "zh": "缺食物",
+      "text": "Нет корма"
+    },
+    "PowerManager.Texts.Page.rCity": {
+      "en": "Stopped while city power is on",
+      "zh": "城市供电时停止",
+      "text": "Стоит, пока есть городская сеть"
+    },
+    "PowerManager.Texts.Page.rFull": {
+      "en": "Battery full",
+      "zh": "蓄电已满",
+      "text": "Аккумулятор заряжен"
+    },
+    "PowerManager.Texts.Page.rIndoor": {
+      "en": "No wind indoors",
+      "zh": "室内没有风",
+      "text": "В помещении нет ветра"
+    },
+    "PowerManager.Texts.Page.rWind": {
+      "en": "No wind",
+      "zh": "没有风",
+      "text": "Нет ветра"
+    },
+    "PowerManager.Texts.Page.rLightning": {
+      "en": "Waiting for lightning in the rain",
+      "zh": "雨天等待雷击",
+      "text": "Ждёт молнии в дождь"
+    },
+    "PowerManager.Texts.Page.fAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Все"
+    },
+    "PowerManager.Texts.Page.fShed": {
+      "en": "Off to save battery",
+      "zh": "为省电已关闭",
+      "text": "Выкл. для экономии"
+    },
+    "PowerManager.Texts.Page.noPower": {
+      "en": "No power",
+      "zh": "未通电",
+      "text": "Нет энергии"
+    },
+    "PowerManager.Texts.Page.onlyInUse": {
+      "en": "Runs only while in use",
+      "zh": "仅在使用时耗电",
+      "text": "Работает только при использовании"
+    },
+    "PowerManager.Texts.Page.elsewhere": {
+      "en": "Elsewhere at home",
+      "zh": "家中其他地方",
+      "text": "В другом месте дома"
+    },
+    "PowerManager.Texts.Page.usesNow": {
+      "en": "Using {0}",
+      "zh": "用电 {0}",
+      "text": "Расход {0}"
+    },
+    "PowerManager.Texts.Page.allOn": {
+      "en": "All on",
+      "zh": "全部开启",
+      "text": "Включить все"
+    },
+    "PowerManager.Texts.Page.allOff": {
+      "en": "All off",
+      "zh": "全部关闭",
+      "text": "Выключить все"
+    },
+    "PowerManager.Texts.Page.usedNext": {
+      "en": "Used next",
+      "zh": "下一个使用",
+      "text": "На очереди"
+    },
+    "PowerManager.Texts.Page.findDevice": {
+      "en": "Find a device or room",
+      "zh": "查找设备或房间",
+      "text": "Найти устройство или комнату"
+    },
+    "PowerManager.Texts.Page.findFuel": {
+      "en": "Find an item",
+      "zh": "查找物品",
+      "text": "Найти предмет"
+    },
+    "PowerManager.Texts.Page.noMatch": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "text": "Ничего не найдено."
+    },
+    "PowerManager.Texts.SwitchingOff.One": {
+      "en": "Switching off {0} device.",
+      "zh": "正在关闭 {0} 个用电设备。",
+      "text": "Выключаем {0} устройство."
+    },
+    "PowerManager.Texts.SwitchingOff.Many": {
+      "en": "Switching off {0} devices.",
+      "zh": "正在关闭 {0} 个用电设备。",
+      "text": "Выключаем {0} устройств.",
+      "counts": {
+        "one": "Выключаем {0} устройство.",
+        "few": "Выключаем {0} устройства.",
+        "many": "Выключаем {0} устройств.",
+        "other": "Выключаем {0} устройства."
+      }
+    },
+    "PowerManager.Texts.SwitchingOn.One": {
+      "en": "Switching on {0} device.",
+      "zh": "正在开启 {0} 个用电设备。",
+      "text": "Включаем {0} устройство."
+    },
+    "PowerManager.Texts.SwitchingOn.Many": {
+      "en": "Switching on {0} devices.",
+      "zh": "正在开启 {0} 个用电设备。",
+      "text": "Включаем {0} устройств.",
+      "counts": {
+        "one": "Включаем {0} устройство.",
+        "few": "Включаем {0} устройства.",
+        "many": "Включаем {0} устройств.",
+        "other": "Включаем {0} устройства."
+      }
     },
     "PowerManager.about.Name": {
       "en": "Power Manager",

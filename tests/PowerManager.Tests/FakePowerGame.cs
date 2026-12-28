@@ -30,6 +30,8 @@ internal sealed class FakePowerGame : IPowerGame
 
     PowerScene? IPowerGame.Read() => Read();
 
+    public PowerDetails Details(PowerScene scene) => PowerDetails.None;
+
     public IReadOnlyList<FuelStack> Fuel() => Storage.ToList();
 
     public string ItemName(int configId) => "item " + configId;
