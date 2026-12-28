@@ -9,7 +9,7 @@
 - When your home runs out of power, the window says how much you need before it comes back.
 - The Power and Fuel tabs show how long the fuel in your storage lasts, and the Fuel tab marks which item is used next. You can search the fuel you can add.
 - Needs Exiled's Toolkit 0.51.0 or newer.
-- Made for Survival Log 1.2.25264.
+- Made for Survival Log 1.3.25706.
 
 ## 0.5.11
 
