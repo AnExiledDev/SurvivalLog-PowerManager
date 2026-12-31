@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.6.0
 
 - The window has a new look, the same as Cooking Hub and Crafting Hub. The battery and the buttons for all generators are on the left, everything that makes power is in the middle, and your devices are on the right.
