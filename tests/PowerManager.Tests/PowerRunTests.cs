@@ -266,4 +266,38 @@ public class PowerRunTests
         Assert.False(run.HasWork);
         Assert.False(run.IsRefuelling(1));
     }
+
+    /// <summary>
+    /// Shedding is on by default, so a home with nothing marked low priority would otherwise have all its devices read
+    /// every few seconds for a pass that never switches anything.
+    /// </summary>
+    [Fact]
+    public void With_nothing_marked_low_and_auto_refuel_off_the_automatic_pass_is_skipped_and_would_have_done_nothing()
+    {
+        var (game, run) = Home(Gen(1, isOn: true, seconds: 60f));
+
+        game.Devices.Add(new Device(10, LampKey, "Lamp", true, 5f));
+        game.Battery = game.Battery with { Stored = 100f };
+
+        Assert.False(run.WantsAutoPass(shedBelow: 20, autoRefuelMinutes: 0));
+        Assert.Null(run.AutoPass(game.Read(), 20, 0, 0f, false));
+        Assert.False(run.HasWork);
+    }
+
+    [Fact]
+    public void The_automatic_pass_runs_when_a_device_is_marked_low_one_waits_to_go_back_on_or_auto_refuel_is_on()
+    {
+        var (_, run) = Home();
+
+        Assert.True(run.WantsAutoPass(shedBelow: 0, autoRefuelMinutes: 60));
+
+        run.Book.Low.Add(LampKey);
+
+        Assert.True(run.WantsAutoPass(shedBelow: 20, autoRefuelMinutes: 0));
+        Assert.False(run.WantsAutoPass(shedBelow: 0, autoRefuelMinutes: 0));
+
+        run.Book.Shed.Add(HeaterKey);
+
+        Assert.True(run.WantsAutoPass(shedBelow: 0, autoRefuelMinutes: 0));
+    }
 }

@@ -159,7 +159,11 @@ internal sealed class PanelSession
             var minutes = _config.AutoRefuelMinutes;
             var shedBelow = _config.ShedBelow;
 
-            if (minutes <= 0 && shedBelow <= 0 && _run.Book.Shed.Count == 0) return;
+            // Reading the home's devices every few seconds costs a walk of all its powered furniture, so it is done
+            // only when the loaded save's marks or the settings give the pass something to do.
+            _store.Follow(SaveSlot.CurrentKey(), _run);
+
+            if (!_run.WantsAutoPass(shedBelow, minutes)) return;
 
             var auto = Scene();
 

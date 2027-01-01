@@ -175,6 +175,14 @@ public sealed class PowerRun
     }
 
     /// <summary>
+    /// Whether the automatic pass could do anything: auto-refuel is on, devices this mod switched off are waiting to be
+    /// given back, or shedding is on and a device is marked low priority. When not, the pass is skipped and the home's
+    /// devices are not read. The book must be the loaded save's.
+    /// </summary>
+    public bool WantsAutoPass(int shedBelow, int autoRefuelMinutes) =>
+        autoRefuelMinutes > 0 || Book.Shed.Count > 0 || shedBelow > 0 && Book.Low.Count > 0;
+
+    /// <summary>
     /// The automatic work, run every few seconds while nothing else is queued: load shedding first, then auto-refuel.
     /// Returns the shedding line when devices are switched; refuels report as they finish.
     /// </summary>

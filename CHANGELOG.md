@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- Less work in the background. Load shedding no longer checks all your devices every few seconds when no device is marked low priority.
+
 ## 0.6.1
 
 - Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.

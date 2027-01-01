@@ -23,7 +23,7 @@ namespace PowerManagerMod;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.powermanager";
-    private const string Version = "0.6.1";
+    private const string Version = "0.6.2";
 
     /// <summary>The Wind setting, as the turbine multiplier Wind Power reads once a second.</summary>
     private static volatile float _windMultiplier = 1f;
